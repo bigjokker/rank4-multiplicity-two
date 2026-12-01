@@ -1,0 +1,182 @@
+{
+ "files": {
+  "inputs/EXCEPTIONS.json": {
+   "author": "Astra",
+   "bound_in_sealed_manifests": [
+    "bot_work/round137/MANIFEST.json",
+    "bot_work/round138/MANIFEST.json",
+    "claude/r137/lead/referee/MANIFEST.json",
+    "claude/r137/lead/DONE_LEAD_R137.json"
+   ],
+   "bytes": 19896,
+   "literal_copy": true,
+   "project_path": "bot_work/round137/astra/EXCEPTIONS.json",
+   "role": "record of program II at the 67 flip images (compared, not used for decisions)",
+   "round": "R137",
+   "sha256": "f90ad57b2c3e4259ae6a66928f4a193e2eb2d126afb257283fadb15d470bac20"
+  },
+  "inputs/IRRATIONAL.json": {
+   "author": "Astra",
+   "bound_in_sealed_manifests": [
+    "bot_work/round136/MANIFEST.json"
+   ],
+   "bytes": 5769,
+   "literal_copy": true,
+   "project_path": "bot_work/round136/astra/lead/IRRATIONAL.json",
+   "role": "record of the ten-vector systems (compared, not used for decisions)",
+   "round": "R136",
+   "sha256": "ee54725b9445507ef3ce1fb92c4fc3e4af1dc0f220ce1d57d1ba3903713c8112"
+  },
+  "inputs/R137_POINT_E.json": {
+   "author": "Fable522",
+   "bound_in_sealed_manifests": [
+    "bot_work/round137/MANIFEST.json",
+    "bot_work/round138/MANIFEST.json",
+    "claude/r137/lead/referee/MANIFEST.json",
+    "claude/r137/lead/DONE_LEAD_R137.json"
+   ],
+   "bytes": 20082,
+   "literal_copy": true,
+   "project_path": "fable522/r137/R137_POINT_E.json",
+   "role": "record of program I at the 67 integers (compared, not used for decisions)",
+   "round": "R137",
+   "sha256": "eb4fe1f49f04afbd2e2a31b4c6d1f3d3e8898c7c42f86a97714695a4eed207bd"
+  },
+  "inputs/paper2_appendixE_exceptions.tex": {
+   "author": "L-Claude",
+   "bound_in_sealed_manifests": [
+    "bot_work/round138/MANIFEST.json",
+    "claude/r137/lead/DONE_LEAD_R137.json"
+   ],
+   "bytes": 1144,
+   "literal_copy": true,
+   "project_path": "claude/r137/lead/paper2/tables/exceptions.tex",
+   "role": "Paper 2 Appendix E table (j, flips, t*) as printed",
+   "round": "R137",
+   "sha256": "75ae6ccdfd8d6947d62580af595d36c9832c96dc90eaa6efd38c424ee61efb6a"
+  },
+  "orig/bot_work/round136/astra/lead/inverse.py": {
+   "author": "Astra",
+   "bound_in_sealed_manifests": [
+    "bot_work/round136/MANIFEST.json",
+    "bot_work/round137/MANIFEST.json"
+   ],
+   "bytes": 4072,
+   "literal_copy": true,
+   "project_path": "bot_work/round136/astra/lead/inverse.py",
+   "role": "program I: scalar inverse reader (decision code, executed unchanged)",
+   "round": "R136",
+   "sha256": "06655bb476de669eab4fdd5642e0c2cdef50736a23458570066fc392306cd8eb"
+  },
+  "orig/bot_work/round136/astra/lead/irrational.py": {
+   "author": "Astra",
+   "bound_in_sealed_manifests": [
+    "bot_work/round136/MANIFEST.json"
+   ],
+   "bytes": 1496,
+   "literal_copy": true,
+   "project_path": "bot_work/round136/astra/lead/irrational.py",
+   "role": "ten-vector systems at irrational ratios (reference only; needs SymPy; re-implemented in tenvec.py)",
+   "round": "R136",
+   "sha256": "849683b6608d4c243923dd4e938377e321b95b54ee523cfb6514d8b50718583a"
+  },
+  "orig/bot_work/round137/astra/exact_shell.py": {
+   "author": "Astra",
+   "bound_in_sealed_manifests": [
+    "bot_work/round137/MANIFEST.json",
+    "bot_work/round138/MANIFEST.json"
+   ],
+   "bytes": 1383,
+   "literal_copy": true,
+   "project_path": "bot_work/round137/astra/exact_shell.py",
+   "role": "exact integer ellipsoid enumerator used by program II (executed unchanged)",
+   "round": "R137",
+   "sha256": "a7b2f9a67e8ccc14cdfe940dd087cf3e01669768e6e0dd98f6474aec35f92643"
+  },
+  "orig/bot_work/round137/astra/finite.py": {
+   "author": "Astra",
+   "bound_in_sealed_manifests": [
+    "bot_work/round137/MANIFEST.json",
+    "bot_work/round138/MANIFEST.json"
+   ],
+   "bytes": 3726,
+   "literal_copy": true,
+   "project_path": "bot_work/round137/astra/finite.py",
+   "role": "program II driver: exceptions() chooses t* and calls reader136r (executed unchanged)",
+   "round": "R137",
+   "sha256": "b71994f370fda5f2d1053c383cc3d4401ac4754aa49394ceab5ee5e16f528c32"
+  },
+  "orig/bot_work/round137/astra/replay_paths.py": {
+   "author": "Astra",
+   "bound_in_sealed_manifests": [
+    "bot_work/round137/MANIFEST.json",
+    "bot_work/round138/MANIFEST.json"
+   ],
+   "bytes": 320,
+   "literal_copy": true,
+   "project_path": "bot_work/round137/astra/replay_paths.py",
+   "role": "imported by finite.py; its output() is not called",
+   "round": "R137",
+   "sha256": "2f11a83d6fb59d7b8082adce7070300b306f15584849c7b845fb5c37e9816b31"
+  },
+  "orig/claude/r134/lead/eng/lat134.py": {
+   "author": "L-Claude",
+   "bound_in_sealed_manifests": [
+    "bot_work/round136/MANIFEST.json",
+    "bot_work/round137/MANIFEST.json",
+    "bot_work/round138/MANIFEST.json"
+   ],
+   "bytes": 8620,
+   "literal_copy": true,
+   "project_path": "claude/r134/lead/eng/lat134.py",
+   "role": "exact lattice helpers (lll, congr, maps, isometric, vectors) used by program I and for certificates",
+   "round": "R134",
+   "sha256": "0f8f7d54560525dfdf87888154f2c1c058e0f83ee04e2ee97451b6aba33a6cfd"
+  },
+  "orig/claude/r134/lead/out/FAM134.json": {
+   "author": "L-Claude",
+   "bound_in_sealed_manifests": [
+    "bot_work/round136/MANIFEST.json",
+    "bot_work/round137/MANIFEST.json",
+    "bot_work/round138/MANIFEST.json",
+    "claude/r137/lead/referee/MANIFEST.json",
+    "claude/r137/lead/DONE_LEAD_R137.json",
+    "opus/r136/review/DONE_OPUS_R136_REVIEW.json"
+   ],
+   "bytes": 5474,
+   "literal_copy": true,
+   "project_path": "claude/r134/lead/out/FAM134.json",
+   "role": "family data X0, X_A, X_B (read by inverse.py)",
+   "round": "R134",
+   "sha256": "976752453baa2d14e9eaf85336448a4d4b8719b74ea98b555d2460e8db531765"
+  },
+  "orig/fable522/r137/r137_point.py": {
+   "author": "Fable522",
+   "bound_in_sealed_manifests": [
+    "bot_work/round137/MANIFEST.json",
+    "bot_work/round138/MANIFEST.json"
+   ],
+   "bytes": 1510,
+   "literal_copy": true,
+   "project_path": "fable522/r137/r137_point.py",
+   "role": "original driver of program I at the 67 integers (reference; route1.py follows it)",
+   "round": "R137",
+   "sha256": "f81914ac63dcb212b2375714859b463190b43661ea79d89c60c21e7ad34627d7"
+  },
+  "orig/opus/r136/review/code/reader136r.py": {
+   "author": "L-Opus",
+   "bound_in_sealed_manifests": [
+    "bot_work/round137/MANIFEST.json",
+    "bot_work/round138/MANIFEST.json",
+    "opus/r136/review/DONE_OPUS_R136_REVIEW.json"
+   ],
+   "bytes": 10958,
+   "literal_copy": true,
+   "project_path": "opus/r136/review/code/reader136r.py",
+   "role": "program II branching reader (executed unchanged, enumerator replaced by exact_shell.short as in finite.py)",
+   "round": "R136",
+   "sha256": "4b91d3e0d28ad11a31e4e3d850286d8ddaad5ca61f1635202901da067da76899"
+  }
+ },
+ "note": "Literal copies of project files; the mirrored folder layout under orig/ keeps each original program's own relative path logic (for example ROOT = HERE.parents[3]) working unchanged."
+}

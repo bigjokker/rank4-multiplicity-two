@@ -1,0 +1,725 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\input{tables/numbers.tex}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Pic}{\mathrm{Pic}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\pkg}[1]{\texttt{#1}}
+\newcommand{\Ap}{A^{+}}
+\newcommand{\Kp}{K'}
+
+\title[Two lattices at every ratio]{A two-parameter family of four-dimensional lattices with equal theta series and multiplicity exactly two at every ratio}
+\author{\lowercase{bigjokker}}
+\date{Preprint, release candidate of December 1, 2026}
+
+\hypersetup{pdfauthor={bigjokker},pdftitle={A two-parameter family of four-dimensional lattices with equal theta series and multiplicity exactly two at every ratio}}
+\begin{document}
+
+\begin{abstract}
+We study an explicit two-parameter family of pairs of positive definite lattices of rank four, $A(i,j)=iX_0+jX_A$ and $B(i,j)=iX_0+jX_B$ $(i,j>0)$. Each member is the graph of an isomorphism between a cyclic group of order seven attached to a hexagonal plane and one attached to the binary lattice $2(5,3,9)$; the two members use the two sublattices of index seven of $2(5,3,9)$ that are isometric to $7\cdot 2(5,3,9)$. These two sublattices are not exchanged by any automorphism. A short glue identity gives $\theta_{A(i,j)}=\theta_{B(i,j)}$ in every degree and for all real $i,j>0$; the two members are never isometric, and an explicit placement of one member on the other has relative index three at every ratio; a short exact computation (Appendix~\ref{app:index}) shows that no placement has relative index two. At $i=j=1$ the determinant is $25137$ and the level is $1197$. Our main result is that the multiplicity is exactly two at every ratio: for every real $t=j/i>0$, every lattice in a Euclidean space with the theta series of $A(i,j)$ is isometric to $A(i,j)$ or to $B(i,j)$. The proof has four parts. A single-prime partial duality preserves the number of isometry classes with a given theta series, and on this family it acts by explicit transformations of the ratio which reduce every rational ratio to an integer. At an integer ratio $j$ outside a set of $67$ integers, the hexagon of minimal vectors, local information at the primes dividing $j$ that is visible in the theta series, and twenty linearly independent coset series recover the lattice. The $67$ remaining integers are decided by two exact inverse programs with independently written branching logic, one run at the integers themselves and one at flip images; their completeness rests on an elementary lemma on successive minima (Appendix~\ref{app:readers}). Irrational ratios are reduced to the ratio one and ten linear conditions. Accompanying programs that need only the Python standard library check the finite inputs and rerun both inverse programs and the irrational step.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The family}
+For a lattice $L$ in a Euclidean space write $Q[x]=\langle x,x\rangle$ and
+\[
+\theta_L(s)=\sum_{x\in L}e^{-\pi s Q[x]}\qquad(s>0).
+\]
+Two lattices have the same theta series exactly when they have the same multiset of norms. Non-isometric lattices with the same theta series exist in dimension four \cite{Schiemann1990,EarnestNipp1991,Shiota1991,ConwaySloane1992} and not in dimension at most three \cite{Watson1979,Schiemann1997}. For a background survey see \cite{NilssonRowlettRydell}.
+
+In this paper a Gram matrix $G$ describes the lattice $\Z^4$ with $Q[x]=x^{\mathsf T}Gx$. Put
+\[
+X_0=\begin{pmatrix}14&7&0&4\\7&14&0&5\\0&0&0&0\\4&5&0&2\end{pmatrix},\quad
+X_A=\begin{pmatrix}0&0&0&0\\0&0&0&0\\0&0&126&33\\0&0&33&10\end{pmatrix},\quad
+X_B=\begin{pmatrix}0&0&0&0\\0&0&0&0\\0&0&126&75\\0&0&75&46\end{pmatrix},
+\]
+and, for real $i,j>0$,
+\[
+A(i,j)=iX_0+jX_A,\qquad B(i,j)=iX_0+jX_B .
+\]
+All three matrices are even, integral and positive semidefinite of rank two, and $\det A(i,j)=\det B(i,j)=25137\,(ij)^2$ with $25137=3^3\cdot7^2\cdot19$. Up to a common scale only the ratio $t=j/i$ matters, and we write $A(t)=A(1,t)$, $B(t)=B(1,t)$. For coprime positive integers $i,j$ the matrices $A(i,j)$ and $B(i,j)$ are even integral and primitive.
+
+The geometry is elementary (Section~\ref{sec:geometry}). The plane $\ker X_A$ carries the hexagonal lattice $H=\Z e_1+\Z e_2$ with Gram matrix $\left(\begin{smallmatrix}14&7\\7&14\end{smallmatrix}\right)$, and the projection of $\Z^4$ to this plane along $\ker X_0$ is the hexagonal lattice $\Ap=H+\Z g$, $g=(e_1+2e_2)/7$, of minimum $2$. The projection to the complementary plane is the binary lattice $\Kp$ with form $2(5x^2+3xy+9y^2)$, and the vectors of $\Z^4$ orthogonal to $H$ form a sublattice $K\subset \Kp$ of index seven. The lattice is the graph of an isomorphism $\Ap/H\to \Kp/K$ of cyclic groups of order seven. The binary lattice $2(5,3,9)$ has eight sublattices of index seven; exactly two of them are isometric to $K$, and no automorphism of $\Kp$ exchanges them. The members $A$ and $B$ are the graphs built on these two flags $K\subset\Kp$. Arithmetically, $\Kp$ is a proper ideal $\mathfrak a$ of the order of discriminant $-171$ in $\Q(\sqrt{-19})$, whose class group is cyclic of order four with $[\mathfrak a]$ a generator, and the two flags are $\mathfrak a\mathfrak q\subset\mathfrak a$ and $\mathfrak a\bar{\mathfrak q}\subset\mathfrak a$ for the two primes above $7$.
+
+\begin{proposition}[the family]\label{prop:family}
+For all real $i,j>0$:
+\begin{enumerate}[label=(\alph*)]
+\item $\theta_{A(i,j)}=\theta_{B(i,j)}$; more precisely, the two-variable series $\sum_x u^{x^{\mathsf T}X_0x}v^{x^{\mathsf T}X_Yx}$ agree for $Y=A,B$;
+\item $A(i,j)$ and $B(i,j)$ are not isometric;
+\item the matrix $\phi=\frac13\left(\begin{smallmatrix}3&0&0&0\\0&3&0&0\\0&0&3&1\\0&0&0&3\end{smallmatrix}\right)$ satisfies $\phi^{\mathsf T}X_0\phi=X_0$ and $\phi^{\mathsf T}X_A\phi=X_B$, so $\phi$ places $B(i,j)$ isometrically on $A(i,j)$ with $[\Z^4:\Z^4\cap\phi\Z^4]=3$; no isometric placement has relative index one or two.
+\end{enumerate}
+\end{proposition}
+
+Parts (a) and the first half of (c) are proved in Section~\ref{sec:geometry}. Part (b) follows from the proof of the main theorem (Corollary~\ref{cor:noniso}). The exclusion of relative indices one and two in (c) is proved in Appendix~\ref{app:index} by an argument that reduces it to a finite exact search; the program \pkg{check/check\_index\_two.py} repeats the search in a few seconds.
+
+\subsection{The smallest example, and how to check it}\label{sec:check-example}
+At $i=j=1$ the two Gram matrices are
+\[
+A(1,1)=\begin{pmatrix}14&7&0&4\\7&14&0&5\\0&0&126&33\\4&5&33&12\end{pmatrix},\qquad
+B(1,1)=\begin{pmatrix}14&7&0&4\\7&14&0&5\\0&0&126&75\\4&5&75&48\end{pmatrix}.
+\]
+Both have determinant $25137=3^3\cdot7^2\cdot19$ and level $1197=3^2\cdot7\cdot19$. They have the same theta series, and they are not isometric: in $A(1,1)$ the two vectors of norm $12$ and the two of norm $20$ have inner products $\pm2$, in $B(1,1)$ they have inner products $\pm4$ (Section~\ref{sec:example}). To check these statements from the matrices alone, run
+\begin{center}
+\texttt{python -I -B check/check\_example.py}
+\end{center}
+in the accompanying archive (Python~3, standard library only, under a second), or enter in PARI/GP \cite{PARI}
+\begin{verbatim}
+A = [14,7,0,4; 7,14,0,5; 0,0,126,33; 4,5,33,12];
+B = [14,7,0,4; 7,14,0,5; 0,0,126,75; 4,5,75,48];
+[matdet(A), matdet(B)]             \\ returns [25137, 25137]
+qfrep(A,340,1) == qfrep(B,340,1)   \\ returns 1: same counts, norms 2..680
+qfisom(A,B)                        \\ returns 0: no isometry
+\end{verbatim}
+In the exponent $Q[x]/2$ the comparison runs through $q^{340}$, beyond the Sturm bound $320$ for modular forms of weight two on $\Gamma_0(1197)$ with the character $(\frac{57}{\cdot})$, so the two theta series are equal; Proposition~\ref{prop:family}(a) proves the identity for all $i,j$ without computation.
+
+\subsection{Main result}
+
+\begin{theorem}\label{thm:main}
+Let $t>0$ be real, and let $\Lambda$ be a lattice in a Euclidean space of any dimension with $\theta_\Lambda=\theta_{A(t)}$. Then $\Lambda$ is isometric to $A(t)$ or to $B(t)$, and these two are not isometric. Equivalently, for all real $i,j>0$ exactly two isometry classes of lattices have the theta series of $A(i,j)$.
+\end{theorem}
+
+The competitor $\Lambda$ is an arbitrary discrete subgroup of full rank in a real inner product space; nothing is assumed about integrality, the genus or a placement. Its rank and covolume are recovered from the behaviour of $\theta_\Lambda(s)$ as $s\to0$.
+
+\subsection{Structure of the proof}
+Let $m(t)$ be the number of isometry classes with the theta series of $A(t)$.
+
+\begin{enumerate}[label=(\roman*)]
+\item \emph{Partial duality} (Section~\ref{sec:duality}). For a prime $p$ and an even lattice $L$ let $D_pL=L^\#\cap L[1/p]$, the lattice that agrees with the dual at $p$ and with $L$ elsewhere, in the \emph{same} metric. If $\theta_L=\theta_M$ for even lattices of even rank, then $\theta_{D_pL}=\theta_{D_pM}$, and $D_p$ is an involution. So $D_p$ is a bijection between isometry classes of two theta fibres. The transformation law behind this is classical \cite[Theorem 5]{RainsSloane1998}; we need only that a common modular substitution carries both theta series to a nonzero multiple of the partial-dual series, and the constant coefficient fixes the multiple.
+\item \emph{The family under partial duality} (Section~\ref{sec:family-duality}). $D_p$ carries a member at ratio $t$ to a positive multiple of a member at ratio $t\,p^{-2v_p(t)}$ for $p\ne3,19$, and at ratio $t\,p^{-1-2v_p(t)}$ for $p\in\{3,19\}$, where it also exchanges $A$ and $B$. Every positive rational is carried to a positive integer, so $m$ is determined by its values at integers.
+\item \emph{Reconstruction at integer ratios} (Section~\ref{sec:reconstruction}). Write $j=j'3^a7^c$ with $\gcd(j',21)=1$ and put $N(j)=j'\cdot 3^{a+1}\cdot7^c$ if $a\ge2$ and $N(j)=j'\cdot7^c$ otherwise. If $N(j)>49$ then $m(j)=2$.
+\item \emph{The exceptional integers} (Section~\ref{sec:exceptions}). $N(j)\le49$ for exactly $67$ integers, the largest being $147$. At each of them two exact inverse programs with independently written branching logic find exactly the two native classes.
+\item \emph{Irrational ratios} (Section~\ref{sec:irrational}). At irrational $t$ every norm of the native lattice has a unique expression $a+tb$ with even integers $a,b\ge0$. A competitor therefore carries two integral component forms, which reduce the problem to $t=1$ and to ten linear evaluations.
+\end{enumerate}
+
+\subsection{What is proved, and how}
+
+\begin{table}[ht]
+\small
+\begin{tabular}{p{6.0cm}p{3.6cm}p{3.2cm}}
+\toprule
+Ingredient & Status & Where\\
+\midrule
+Glue identity and index-three placement & proved here & \S\ref{sec:geometry}\\
+Partial duality preserves multiplicity & proved here; law classical \cite{RainsSloane1998} & \S\ref{sec:duality}\\
+Action of $D_p$ on the family & proved here; six bases checked by the script & \S\ref{sec:family-duality}\\
+Reconstruction for $N(j)>49$ & proved here; two finite tables checked by the script & \S\ref{sec:reconstruction}\\
+Binary lattices determined by theta & classical \cite{Watson1979,Watson1980} & \S\ref{sec:reconstruction}\\
+The $67$ exceptional integers & computation, two programs (independent branching logic), both rerun from the archive & \S\ref{sec:exceptions}\\
+Completeness of the scalar inverse programs & proved here & App.~\ref{app:readers}\\
+Irrational ratios & proved here (uses Theorem~\ref{thm:rational} at $t=1$); ten-vector systems recomputed & \S\ref{sec:irrational}\\
+No placement of relative index two & proved here; finite exact search, rerun from the archive & App.~\ref{app:index}\\
+\bottomrule
+\end{tabular}
+\caption{Status of the ingredients. Every computation is repeated by a program in the accompanying archive (Section~\ref{sec:repro}).}\label{tab:status}
+\end{table}
+
+The accompanying archive contains literal copies of every finite input and programs that use exact rational arithmetic and only the Python standard library (Section~\ref{sec:repro}). The main script, \pkg{check/check\_paper2.py}, checks the native data, the six partial-dual bases and the general transport rule on $556$ further cases, the coset table and its $20\times20$ minor, the two flags, and the cover of the $67$ exceptions by the two recorded programs; further programs rerun both inverse programs at the $67$ exceptions, recompute the ten-vector systems of the irrational case, and repeat the search of Appendix~\ref{app:index}.
+
+\subsection{Attribution and use of AI}
+The research reported here, its computations and this manuscript were produced with substantial assistance from AI systems; see Section~\ref{sec:ai}. Historical priority for the family has not been settled: Section~\ref{sec:prior} lists the published constructions that we compared and the question that remains for a specialist. We make no claim of precedence.
+
+\section{Conventions and a worked example}\label{sec:example}
+
+\subsection{Norms and theta series}
+Throughout, the \emph{norm} of $x$ is $Q[x]=\langle x,x\rangle=x^{\mathsf T}Gx$ (not half of it), and $B(x,y)=\langle x,y\rangle$. A lattice is \emph{even} if all norms are even integers. For an even lattice we use the $q$-expansion
+\[
+\theta_L=\sum_{x\in L}q^{Q[x]/2}=\sum_{n\ge0}r_L(n)\,q^n ,\qquad r_L(n)=\#\{x\in L:Q[x]=2n\},
+\]
+so that the exponent is half the norm. The dual is $L^\#=\{y\in L\otimes\Q: B(y,L)\subset\Z\}$, and the level of an even lattice is the least $N\ge1$ such that $N\,Q[y]/2\in\Z$ for all $y\in L^\#$, equivalently such that $NG^{-1}$ is even integral. Equality of theta series always means equality of the functions $s\mapsto\theta(s)$ on $(0,\infty)$, i.e.\ of the multisets of norms. For $\lambda>0$ we write $L^{\lambda}$ for the lattice $L$ with all norms multiplied by $\lambda$, and $\lambda\cdot f$ for a quadratic form multiplied by $\lambda$. In particular $7\cdot2(5,3,9)$ is a form, and in Sections~\ref{sec:reconstruction}--\ref{sec:exceptions} the symbols $j\Kp$, $jK$, $jK_A$ denote the binary lattices $\Kp^{j}$, $K^{j}$, $K_A^{j}$ with the form scaled by $j$, not sublattices.
+
+\subsection{The example $i=j=1$}
+Let $A=A(1,1)$ and $B=B(1,1)$ be the two Gram matrices of Section~\ref{sec:check-example}. Both have determinant $25137=3^3\cdot7^2\cdot19$ and level $1197=3^2\cdot7\cdot19$. Their common theta series begins
+\[
+\theta_A=\theta_B=1+2q^6+6q^7+2q^8+2q^9+2q^{10}+6q^{12}+2q^{13}+4q^{14}+2q^{15}+2q^{16}+2q^{17}+10q^{18}+\cdots .
+\]
+The six vectors of norm $14$ are $\pm e_1,\pm e_2,\pm(e_1-e_2)$, the hexagon $H$. In $A$ the vectors of norm $12$ are $\pm e_4$ and those of norm $20$ are $\pm(e_2+e_3-3e_4)$; their inner products are $\pm2$. In $B$ the vectors of norm $12$ are $\pm(e_2+e_3-2e_4)$ and those of norm $20$ are $\pm(e_2+2e_3-3e_4)$; their inner products are $\pm4$. Hence $A\not\cong B$. Equality of the theta series through $q^{340}$ (beyond the Sturm bound $320$ for weight two and level $1197$) and of the two-variable counts of Proposition~\ref{prop:family}(a) through total norm $1200$ is part of the referee script; the identity itself is proved in Section~\ref{sec:geometry}.
+
+\begin{remark}[the genus at $i=j=1$]\label{rem:genus}
+The genus of $A$ has mass $28$ by the Smith--Minkowski--Siegel mass formula \cite{ConwaySloaneMass}, evaluated with SageMath \cite{Sage}. It has $90$ classes, and among them $\{A,B\}$ is the only pair with equal theta series. The program \pkg{check/check\_genus.py} checks this from a list of the $90$ Gram matrices: all are even of determinant $25137$ and level $1197$, their automorphism groups (recomputed) satisfy $\sum1/|\Aut|=28$, so the list is complete, the list is closed under $2$-neighbours, and the $90$ theta series through $q^{336}$ take $89$ values, the only repetition being $A,B$. The mass itself is not recomputed by the archive. This remark is not used in the proofs.
+\end{remark}
+
+To read the coordinates: for $x=(x_1,x_2,x_3,x_4)$,
+\[
+x^{\mathsf T}X_0x=Q\bigl[x_1e_1+x_2e_2+x_4g\bigr]_{H},\qquad x^{\mathsf T}X_Ax=126x_3^2+66x_3x_4+10x_4^2 ,
+\]
+where $Q[\,\cdot\,]_H$ is the hexagonal norm of $H\otimes\Q$ and $g=(e_1+2e_2)/7$ has $Q[g]_H=2$. So the hexagonal component of $x$ is $x_1e_1+x_2e_2+x_4g$ and its binary component is $x_3k_1+x_4k_2$ in a basis $k_1,k_2$ of $\Kp$ with Gram $\left(\begin{smallmatrix}126&33\\33&10\end{smallmatrix}\right)$. The coordinate $x_4$ appears in both: modulo $7$ it is the common label of the two cyclic quotients. This is the graph description of Section~\ref{sec:geometry}.
+
+\section{The geometry of the family}\label{sec:geometry}
+
+\subsection{The hexagonal side}
+Let $\mathcal O=\Z[\omega]$, $\omega=e^{2\pi i/3}$, with the norm $Q[v]=2N(v)=2v\bar v$. This is the hexagonal lattice of minimum $2$ and determinant $3$. Let $\pi=3+\omega$, a prime of norm $7$. Then $\pi\mathcal O$ has minimum $14$, determinant $147$, and Gram matrix $\left(\begin{smallmatrix}14&7\\7&14\end{smallmatrix}\right)$ in a suitable basis. We identify $H=\Z e_1+\Z e_2$ (with the form $X_0$) with $\pi\mathcal O$, and $\Ap=H+\Z g$ with $\mathcal O$; here $g=(e_1+2e_2)/7$ satisfies $B(g,e_1)=4$, $B(g,e_2)=5$ and $Q[g]=2$, which are the entries of the last column of $X_0$.
+
+The six units of $\mathcal O$ act on $\Ap/H=\mathcal O/\pi\mathcal O\cong\F_7$ through all of $\F_7^\times$: for a unit $\zeta\ne1$ the norm of $1-\zeta$ is $1$, $3$ or $4$, so $\zeta\not\equiv1\pmod\pi$ and reduction is injective on the cyclic group of units. Multiplication by a unit is an isometry of $\Ap$ preserving $H$. Hence
+\begin{equation}\label{eq:hexorbit}
+\theta_{H+cg}=\theta_{H+g}\qquad(c=1,\dots,6).
+\end{equation}
+
+\subsection{The binary side and its two flags}\label{sec:flags}
+In the coordinates $(x_3,x_4)$ the form $X_A$ restricts to the binary lattice $\Kp_A$ with Gram $\left(\begin{smallmatrix}126&33\\33&10\end{smallmatrix}\right)$, and $X_B$ to $\Kp_B$ with Gram $\left(\begin{smallmatrix}126&75\\75&46\end{smallmatrix}\right)$. Both reduce to $\left(\begin{smallmatrix}10&\pm3\\\pm3&18\end{smallmatrix}\right)$, i.e.\ to the form $2(5x^2\pm3xy+9y^2)$ of determinant $171$; we write $\Kp$ for this lattice when the member does not matter. The vectors $x\in\Z^4$ with $X_0x=0$ are spanned by $e_3$ and $(1,2,0,-7)$, so in both members the kernel is
+\[
+K_Y=\{x_3k_1+x_4k_2\in \Kp_Y: 7\mid x_4\},\qquad Y\in\{A,B\},
+\]
+where $k_1,k_2$ is the coordinate basis of $\Kp_Y$. Its Gram matrix is $7$ times a form equivalent to $2(5,3,9)$; in reduced notation $(a,b,c)$ for $ax^2+bxy+cy^2$, the kernel is $(70,42,126)=7\cdot(10,6,18)$ up to improper equivalence.
+
+\begin{lemma}[flag table]\label{lem:flags}
+The binary lattice $\Kp$ has eight sublattices of index seven. Their reduced forms, up to improper equivalence, are
+\[
+\begin{gathered}
+(10,2,838),\ (18,6,466),\ (22,10,382),\ (34,22,250),\\ (46,38,190),\ (90,18,94),\ (70,42,126),\ (70,42,126).
+\end{gathered}
+\]
+Exactly two of them are isometric to $K$. The automorphism group of $\Kp$ is $\{\pm1\}$, which fixes every sublattice; so the two sublattices isometric to $K$ are not exchanged by any automorphism of $\Kp$. The integral isometries $\Kp_B\to\Kp_A$ are exactly $\pm M$ with $M=\left(\begin{smallmatrix}-2&-1\\9&5\end{smallmatrix}\right)$, and $M(K_B)=\{x\in\Kp_A:x_3+x_4\equiv0\pmod 7\}\neq K_A$.
+\end{lemma}
+
+\begin{proof}
+The sublattices of index seven correspond to the eight lines of $\Kp/7\Kp$; the reduced forms are computed directly. The form $(5,3,9)$ is reduced with $0<b<a<c$, so its only integral automorphisms are $\pm1$. For $M$ one checks $M^{\mathsf T}\left(\begin{smallmatrix}126&33\\33&10\end{smallmatrix}\right)M=\left(\begin{smallmatrix}126&75\\75&46\end{smallmatrix}\right)$, and any other isometry differs from $M$ by an automorphism. Finally $M(1,0)^{\mathsf T}=(-2,9)^{\mathsf T}$ has $x_4\not\equiv0$ but $x_3+x_4\equiv0\pmod7$. The script repeats all of these computations (checks S6).
+\end{proof}
+
+\begin{remark}[arithmetic interpretation]\label{rem:arith}
+Let $R$ be the order of discriminant $-171=-9\cdot19$ in $\Q(\sqrt{-19})$. The reduced primitive forms of discriminant $-171$ are $(1,1,43)$, $(5,\pm3,9)$ and $(7,5,7)$, so $\Pic(R)$ is cyclic of order four, generated by the class $g$ of $(5,3,9)$, and $(7,5,7)$ is $g^2$. Thus $\Kp$ is a proper $R$-ideal $\mathfrak a$ with the form $2N(x)/N(\mathfrak a)$ and $[\mathfrak a]=g$ \cite[Theorem~7.7]{Cox}. The prime $7$ splits in $R$, $7=\mathfrak q\bar{\mathfrak q}$ with $[\mathfrak q]=[\bar{\mathfrak q}]=g^2$. The two $R$-submodules of index seven are $\mathfrak a\mathfrak q$ and $\mathfrak a\bar{\mathfrak q}$, of class $g^3=g^{-1}$; both are isometric to $\mathfrak a$ with its form multiplied by $7$, because $(5,-3,9)$ is improperly equivalent to $(5,3,9)$. They are not exchanged by an automorphism because $g^2\neq1$, i.e.\ $(5,3,9)$ is not ambiguous. The other six sublattices of index seven are not $R$-modules. This explains Lemma~\ref{lem:flags}; the proofs below use only the lemma.
+\end{remark}
+
+\subsection{The graph description}
+Let $Y\in\{A,B\}$ and $i,j>0$. Send $x\in\Z^4$ to the pair
+\[
+v(x)=x_1e_1+x_2e_2+x_4g\in \Ap,\qquad w(x)=x_3k_1+x_4k_2\in\Kp_Y .
+\]
+Then $x^{\mathsf T}Y(i,j)x=i\,Q[v(x)]+j\,Q[w(x)]$, the map is injective, and its image is
+\begin{equation}\label{eq:graph}
+L_Y=\{(v,w)\in \Ap\oplus\Kp_Y:\ v\equiv cg \pmod H\ \text{and}\ w\equiv ck_2\pmod{K_Y}\ \text{for some } c\in\Z/7\}.
+\end{equation}
+So $L_Y$ is the graph of the isomorphism $\Ap/H\to\Kp_Y/K_Y$, $g\mapsto k_2$, and
+\[
+[\Ap\oplus\Kp_Y:L_Y]=[L_Y:H\oplus K_Y]=7 .
+\]
+The hexagonal plane $H\otimes\R$ is $\ker X_A=\ker X_B$; the binary plane is $\ker X_0$; the two are orthogonal for every metric $Y(i,j)$. The projection $P=(X_0+X_Y)^{-1}X_0$ onto the hexagonal plane along $\ker X_0$ does not depend on $(i,j)$.
+
+Any two isomorphisms $\Ap/H\to\Kp_Y/K_Y$ differ by a scalar in $\F_7^\times$. By \eqref{eq:hexorbit} a unit of $\mathcal O$, acting on $\Ap$ and trivially on $\Kp_Y$, carries one graph to the other isometrically. Hence the isometry class of $L_Y$ depends only on the flag $K_Y\subset\Kp_Y$ and on $(i,j)$. This step uses that the units act through all of $\F_7^\times$: agreement of both projections and both kernels does not determine a glued lattice in general. For instance, gluing $\Z\langle2\rangle\oplus\Z\langle6\rangle$ modulo $7$ along $x\equiv ky$ for $k=1,2,3$ gives three lattices of determinant $588$ with the same projections and kernels and different theta series (a control computed by the project's referee). By Lemma~\ref{lem:flags}, after identifying $\Kp_B$ with $\Kp_A$ by $M$, the members $A$ and $B$ are the graphs over the two flags of $\Kp$ that are isometric to $K$.
+
+\subsection{Equality of theta series}
+
+\begin{proof}[Proof of Proposition~\ref{prop:family}(a)]
+By \eqref{eq:graph}, in two variables $u,v$ (with $u$ recording $Q[v(x)]$ and $v$ recording $Q[w(x)]$),
+\[
+\Theta_{L_Y}(u,v)=\sum_{c\in\Z/7}\theta_{H+cg}(u)\,\theta_{K_Y+ck_2}(v)
+=\theta_H(u)\,\theta_{K_Y}(v)+\theta_{H+g}(u)\bigl(\theta_{\Kp_Y}(v)-\theta_{K_Y}(v)\bigr),
+\]
+using \eqref{eq:hexorbit}. The right side depends only on the theta series of $K_Y$ and $\Kp_Y$. These lattices are isometric for $Y=A$ and $Y=B$ (Lemma~\ref{lem:flags}), so $\Theta_{L_A}=\Theta_{L_B}$. Specializing $u=e^{-\pi si}$, $v=e^{-\pi sj}$ gives $\theta_{A(i,j)}=\theta_{B(i,j)}$ for all real $i,j>0$.
+\end{proof}
+
+The mechanism is visible in the proof: the two kernels are isometric and so are the two projections, but by Lemma~\ref{lem:flags} no isometry of the projections carries one kernel to the other.
+
+\subsection{Placements}\label{sec:placements}
+Let $L,M$ be lattices of the same covolume in a Euclidean space $V$. A \emph{placement} of $M$ on $L$ is a linear isometry $\psi:M\otimes\R\to V$ with $\psi(M)$ commensurable with $L$; its \emph{relative index} is $[L:L\cap\psi M]=[\psi M:L\cap\psi M]$. The least relative index over all placements is an isometry invariant of the unordered pair, and it equals one exactly when $L\cong M$.
+
+\begin{proof}[Proof of Proposition~\ref{prop:family}(c), index three]
+With $\phi$ as stated, a direct multiplication gives $\phi^{\mathsf T}X_0\phi=X_0$ and $\phi^{\mathsf T}X_A\phi=X_B$; hence $\phi^{\mathsf T}A(i,j)\phi=B(i,j)$ for all $i,j$, and $\phi$ is a placement of $B(i,j)$ on $A(i,j)$. Since $3\phi$ is integral of rank one modulo $3$ and $|\det\phi|=1$, the intersection $\Z^4\cap\phi\Z^4$ has index $3$ in both.
+\end{proof}
+
+\begin{remark}[relative index two]\label{rem:index}
+Relative index one is excluded by Corollary~\ref{cor:noniso}. Relative index two is excluded for every positive ratio in Appendix~\ref{app:index}: two elementary tail arguments reduce the question to ratios in $[1/252,28]$ or to maps that preserve both component forms, and an exact search on $22$ closed intervals covering $[1/252,28]$ finds no transport with denominator two; at irrational ratios a placement is rational and therefore preserves both components, which reduces it to $t=1$. Partial duality (Section~\ref{sec:duality}) preserves the least relative index of equal-covolume commensurable placements, because at $p$ the dual of $L_p\cap M_p$ is $L_p^\#+M_p^\#$; this transports the statement along the orbits of Section~\ref{sec:family-duality} but does not replace the computation. Proposition~\ref{prop:family}(c) is not used in the proof of Theorem~\ref{thm:main}.
+\end{remark}
+
+\section{Partial duality}\label{sec:duality}
+
+\subsection{Duality in a fixed metric}
+Let $V$ be a finite-dimensional rational vector space with a positive definite quadratic form $Q$, and let $L\subset V$ be a lattice. For a prime $p$ put
+\[
+D_pL=L^\#\cap L[1/p],\qquad L[1/p]=L\otimes\Z[1/p].
+\]
+Locally, $(D_pL)_p=(L_p)^\#$ and $(D_pL)_\ell=L_\ell$ for $\ell\neq p$. If $L$ is integral, $D_pL/L$ is the $p$-primary part of $L^\#/L$; if $d'$ is the part of $|L^\#/L|$ prime to $p$, then $D_pL=L+d'L^\#$. The operation is taken in the \emph{fixed} metric $Q$, and the result is in general neither integral nor even. For $\lambda>0$ we write $L^{\lambda}$ for the lattice $L$ with the metric $\lambda Q$.
+
+\begin{lemma}\label{lem:Dp-formal}
+\begin{enumerate}[label=(\alph*)]
+\item $D_pD_pL=L$.
+\item If $\sigma:V\to V'$ is an isometry, then $\sigma(D_pL)=D_p(\sigma L)$.
+\item $D_p(L^{p^h})=p^{-h}D_pL$ as subsets of $V$, so that, as metric lattices, $D_p(L^{p^h})\cong(D_pL)^{p^{-h}}$ for $h\in\Z$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) is local duality, $((L_p)^\#)^\#=L_p$, together with $(D_pL)[1/p]=L[1/p]$. (b) is clear. For (c), the dual of $L$ for the metric $p^hQ$ is $p^{-h}L^\#$; at $p$ this gives $p^{-h}(L_p)^\#$, and at $\ell\ne p$ the component is $L_\ell=p^{-h}L_\ell$. The map $x\mapsto p^hx$ is an isometry from $(p^{-h}D_pL,\,p^hQ)$ onto $(D_pL,\,p^{-h}Q)$.
+\end{proof}
+
+Thus a \emph{flip} of an even lattice is $D_p$ followed by a homothety that makes the result even and primitive; the two steps should not be confused. For example, at $p=3$ the lattice $D_3A(1,1)$ has the component forms $\frac13X_0$ and $\frac19X_B$ (Theorem~\ref{thm:F2}), and only after multiplying the metric by $9$ does it become the even primitive lattice $B(3,1)$.
+
+\subsection{The transformation law}
+Let $L$ be an even lattice of even rank $n$, $D=L^\#/L$ its discriminant module with $q(\delta)=Q[\delta]/2\bmod1$ and $b(\gamma,\delta)=B(\gamma,\delta)\bmod1$, and $N$ a multiple of the level of $L$. For $\tau$ in the upper half-plane put $e(z)=e^{2\pi iz}$,
+\[
+\theta_{L+\delta}(\tau)=\sum_{x\in L+\delta}e(\tau Q[x]/2),\qquad \Theta_L=\sum_{\delta\in D}\theta_{L+\delta}\,e_\delta\in\mathbb C[D]\otimes\mathcal O(\mathfrak H).
+\]
+For $\gamma=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\SL_2(\Z)$ let $(f|\gamma)(\tau)=(c\tau+d)^{-n/2}f(\gamma\tau)$, applied componentwise; since $n/2$ is an integer this is a right action of $\SL_2(\Z)$. With $T=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$ and $S=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$, translation and Poisson summation give
+\begin{equation}\label{eq:weil}
+\Theta_L|T=\rho_T\Theta_L,\qquad \Theta_L|S=\rho_S\Theta_L,
+\end{equation}
+where $\rho_Te_\delta=e(q(\delta))e_\delta$ and $\rho_Se_\delta=\kappa\,|D|^{-1/2}\sum_{\gamma}e(-b(\gamma,\delta))e_\gamma$ for a constant $\kappa$ of modulus one. (Other sign conventions replace $b$ by $-b$; this does not affect what follows.) Applying $|S^{-1}$ to the second identity gives $\Theta_L|S^{-1}=\rho_S^{-1}\Theta_L$, and for any word $\gamma_1\cdots\gamma_r$ in $T^{\pm1},S^{\pm1}$ we get $\Theta_L|\gamma_1\cdots\gamma_r=\rho_{\gamma_1}\cdots\rho_{\gamma_r}\Theta_L$.
+
+\begin{theorem}[partial duality]\label{thm:F1}
+Let $L$ and $M$ be even lattices of the same even rank with $\theta_L=\theta_M$, and let $p$ be a prime. Then $\theta_{D_pL}=\theta_{D_pM}$.
+\end{theorem}
+
+\begin{proof}
+Let $N=p^aN'$ with $p\nmid N'$ be a common multiple of the levels of $L$ and $M$. Choose $m\in\Z$ with $m\equiv1\pmod{p^a}$ and $m\equiv0\pmod{N'}$, and put
+\[
+W=T^m\,S\,T^m\,S^{-1}\,T^m\in\SL_2(\Z).
+\]
+Split $D=D_p\oplus D'$ into its $p$-primary part and the rest. This is an orthogonal decomposition, so $\mathbb C[D]=\mathbb C[D_p]\otimes\mathbb C[D']$ and $\rho_T,\rho_S$ factor accordingly (put the constant $\kappa$ into the first factor). On $D'$ the values of $q$ lie in $\frac1{N'}\Z$, so $\rho_T^m$ acts trivially, and the factor of $\rho_W$ on $\mathbb C[D']$ is $\rho_S\rho_S^{-1}=1$. On $D_p$ the values of $q$ lie in $p^{-a}\Z$, so $\rho_T^m=\rho_T$ there. Hence the coefficient of $e_0$ in $\rho_We_{z}$ vanishes unless $z\in D_p$, and for $z\in D_p$ it is
+\[
+|D_p|^{-1}\sum_{y\in D_p}e\bigl(q(y)+b(y,z)+q(z)\bigr)=|D_p|^{-1}\sum_{y\in D_p}e\bigl(q(y+z)\bigr)=|D_p|^{-1}\,g_p(L),
+\]
+where $g_p(L)=\sum_{y\in D_p}e(q(y))$.
+It does not depend on $z$. Taking the $e_0$-component of $\Theta_L|W=\rho_W\Theta_L$,
+\[
+\theta_L|W=|D_p|^{-1}g_p(L)\sum_{z\in D_p}\theta_{L+z}=|D_p|^{-1}g_p(L)\,\theta_{D_pL}.
+\]
+Since $b$ is nondegenerate on $D_p$, $|g_p(L)|^2=|D_p|$; in particular the multiplier $c_L=|D_p|^{-1}g_p(L)$ is not zero. The same element $W$ serves for $M$, so
+\[
+c_L\,\theta_{D_pL}=\theta_L|W=\theta_M|W=c_M\,\theta_{D_pM}.
+\]
+Both $\theta_{D_pL}$ and $\theta_{D_pM}$ tend to their constant coefficient $1$ as $\tau\to i\infty$. Hence $c_L=c_M$ and $\theta_{D_pL}=\theta_{D_pM}$.
+\end{proof}
+
+\begin{remark}
+The multiplier is never computed: it is pinned down by the constant coefficient. Nothing changes at $p=2$, where $q$ takes values in $2^{-a}\Z$ on the $2$-primary part. The transformation law of $\theta_L$ under an element of $\SL_2(\Z)$ with $N\mid cd$, including its explicit multiplier, is Theorem 5, equation (9), of Rains and Sloane \cite{RainsSloane1998}: $\Theta_\Lambda((az+b)/(cz+d))$ equals $(\det_{\Pi(d)}\Lambda)^{-1/2}\chi_{c,d}(\Lambda)(\sqrt{cz+d})^{\dim\Lambda}\,\Theta_{\Lambda^{*\Pi(d)}}(z)$, where $\Lambda^{*\Pi(d)}$ is the partial dual at the primes dividing $d$. They attribute an earlier form, with an unspecified constant, to Kitaoka. The Weil representation of a finite quadratic module is treated in \cite{Stromberg}. We have included the short derivation because only the nonvanishing of the multiplier is needed.
+\end{remark}
+
+\subsection{Theta fibres}
+For a lattice $L$ (not necessarily even or integral) let $\mathrm{Fib}(L)$ be the set of isometry classes of lattices $\Lambda$, in Euclidean spaces of any dimension, with $\theta_\Lambda=\theta_L$.
+
+\begin{lemma}\label{lem:competitor}
+Every $\Lambda\in\mathrm{Fib}(L)$ has the rank and determinant of $L$ and is an even lattice.
+\end{lemma}
+
+\begin{proof}
+As $s\to0$, $\theta_\Lambda(s)\sim\operatorname{covol}(\Lambda)^{-1}s^{-\operatorname{rank}\Lambda/2}$ by Poisson summation, which gives the rank and the covolume. All norms of $\Lambda$ are norms of $L$, hence even integers, and by polarization $B(x,y)=\frac12(Q[x+y]-Q[x]-Q[y])\in\Z$.
+\end{proof}
+
+\begin{corollary}\label{cor:fibre}
+For an even lattice $L$ of even rank and a prime $p$, $\Lambda\mapsto D_p\Lambda$ is a bijection from $\mathrm{Fib}(L)$ onto $\mathrm{Fib}(D_pL)$.
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:competitor} and Theorem~\ref{thm:F1}, $D_p$ maps $\mathrm{Fib}(L)$ into $\mathrm{Fib}(D_pL)$, and by Lemma~\ref{lem:Dp-formal}(a,b) it is well defined on isometry classes and injective. For surjectivity let $\Lambda'\in\mathrm{Fib}(D_pL)$, and choose $h$ such that $(D_pL)^{p^h}$ is even. Then $\Lambda'^{p^h}$ is even of even rank with the theta series of $(D_pL)^{p^h}$, and by Theorem~\ref{thm:F1} and Lemma~\ref{lem:Dp-formal}(c) the lattice $\Lambda=\bigl(D_p(\Lambda'^{p^h})\bigr)^{p^h}$ has the theta series of $\bigl(D_p((D_pL)^{p^h})\bigr)^{p^h}=L$. By Lemma~\ref{lem:Dp-formal}(a,c), $D_p\Lambda=\Lambda'$.
+\end{proof}
+
+\section{The family under partial duality}\label{sec:family-duality}
+
+For $Y\in\{A,B\}$ write $\bar Y$ for the other member, and $L_Y(i,j)$ for $\Z^4$ with the metric $Y(i,j)$. For a prime $p$ and a positive integer $n$ let $n_p$ be the $p$-part of $n$. Recall the projection $P=(X_0+X_Y)^{-1}X_0$ onto the hexagonal plane along $\ker X_0$; it is the same for both members, and $X_0P=X_0$, $X_YP=0$.
+
+\begin{theorem}[action on the family]\label{thm:F2}
+Let $i,j$ be coprime positive integers, $p$ a prime, $Y\in\{A,B\}$, and
+\[
+(c_0,c_1,Y')=\begin{cases}(\tfrac13,\tfrac19,\bar Y)&p=3,\\(\tfrac17,\tfrac17,Y)&p=7,\\(1,\tfrac1{19},\bar Y)&p=19,\\(1,1,Y)&\text{otherwise.}\end{cases}
+\]
+There is a rational matrix $S$ with $S\Z^4=D_pL_Y(i,j)$ and
+\[
+S^{\mathsf T}(iX_0)S=c_0\frac{i}{i_p^2}\,X_0,\qquad S^{\mathsf T}(jX_Y)S=c_1\frac{j}{j_p^2}\,X_{Y'} .
+\]
+Consequently $D_pL_Y(i,j)$ is a positive multiple of $Y'(t')$ with
+\[
+t'=t\,p^{-2v_p(t)}\quad(p\ne3,19),\qquad t'=t\,p^{-1-2v_p(t)}\quad(p=3,19),\qquad t=j/i .
+\]
+\end{theorem}
+
+\begin{proof}
+\emph{The base point $i=j=1$.} For $p\notin\{3,7,19\}$ the lattice $L_Y(1,1)$ is unimodular at $p$, so $D_pL_Y(1,1)=L_Y(1,1)$ and $S=I$. For $p\in\{3,7,19\}$ Table~\ref{tab:witness} in Appendix~\ref{app:witness} gives six rational matrices $T=T_{Y,p}$. Each has denominators that are powers of $p$, satisfies $Y(1,1)\,T\in M_4(\Z)$ and $|\det T|=1/(25137)_p$, and
+\[
+T^{\mathsf T}X_0T=c_0X_0,\qquad T^{\mathsf T}X_YT=c_1X_{Y'} .
+\]
+The first two properties say $T\Z^4\subset L^\#\cap L[1/p]=D_pL$; since $[D_pL:L]$ is the $p$-part of $\det L=25137$, the determinant condition gives $T\Z^4=D_pL$.
+
+\emph{General $(i,j)$.} Let $C=i_pP+j_p(1-P)$. For the metric $Y(i,j)$ we have $B_{ij}(x,y)=B_{11}(x,\Delta y)$ with $\Delta=iP+j(1-P)$, so the dual of $L$ for $Y(i,j)$ is $\Delta^{-1}$ times its dual for $Y(1,1)$, and $\Delta=CU$ with $U=\frac{i}{i_p}P+\frac{j}{j_p}(1-P)$ having $p$-adic unit eigenvalues. We compare $D_pL_Y(i,j)$ with $C^{-1}R\,D_pL_Y(1,1)$, where $R$ acts on the hexagonal plane by a unit $\zeta$ of $\mathcal O$ and trivially on $\ker X_0$, one prime $\ell$ at a time.
+\begin{itemize}
+\item If $\ell\neq7$, then $L_\ell=H_\ell\oplus K_\ell$ because the glue index $7$ is an $\ell$-adic unit. Operators $\alpha P+\beta(1-P)$ with $\ell$-adic unit $\alpha,\beta$, and $R$, preserve $H_\ell$, $K_\ell$ and their duals. At $\ell=p$ both sides equal $C^{-1}(H_p^\#\oplus K_p^\#)$; at $\ell\neq p,7$ both sides equal $L_\ell$.
+\item If $\ell=7\neq p$, both sides are glued lattices over $\Ap_7\oplus\Kp_7$ with kernels $H_7\oplus K_7$. $C^{-1}$ multiplies the gluing isomorphism by the scalar $i_p/j_p\in\F_7^\times$ and $R$ multiplies it by $\zeta^{-1}\bmod\pi$; choose $\zeta\equiv i_p/j_p\pmod\pi$.
+\item If $\ell=p=7$, the $7$-adic component is $\Delta^{-1}(L_7^\#)=C^{-1}U^{-1}(L_7^\#)$. The dual $L_7^\#$ is again glued, over $H_7^\#\oplus K_7^\#$ with kernel $(\Ap_7)^\#\oplus(\Kp_7)^\#$, and its gluing group $H^\#/(\Ap)^\#\cong\mathcal O/\bar\pi\mathcal O$ is again acted on through all of $\F_7^\times$ by the units. $U^{-1}$ preserves the projections and kernels and changes the gluing isomorphism by a scalar, which $R$ absorbs.
+\end{itemize}
+Thus $D_pL_Y(i,j)=C^{-1}R\,T\Z^4$, and $S=C^{-1}RT$ works: $X_0C^{-1}=i_p^{-1}X_0$ and $X_YC^{-1}=j_p^{-1}X_Y$ give the factors $i/i_p^2$ and $j/j_p^2$, $R$ preserves $X_0$ and $X_Y$, and $T$ supplies $c_0,c_1$ and $Y'$. Since $T$ restricts to a similitude of hexagonal planes, $RT=TR'$ with $R'$ a unit rotation of the target plane; the script uses this form. Finally $c_0\frac{i}{i_p^2}X_0+c_1\frac{j}{j_p^2}X_{Y'}$ is a positive multiple of $X_0+t'X_{Y'}$ with $t'=\frac{c_1}{c_0}\,t\,\frac{i_p^2}{j_p^2}$, which is the stated ratio.
+\end{proof}
+
+\begin{remark}[why $3$ and $19$ exchange the members]
+In the language of Remark~\ref{rem:arith}: at $p\ne3,7,19$ the binary block is replaced by $p^{-e}\mathfrak a$, the same flag. At $3$ the dual of $\mathfrak a$ is $\frac13\mathfrak a/\sqrt{-19}$, and $1/\sqrt{-19}$ is a $3$-adic unit of the maximal order outside $R$ whose class in $\Pic(R)\cong(\F_9^\times/\F_3^\times)$ has order two; at $19$ the dual involves the ramified prime $(\sqrt{-19})$, again of class $g^2$. Multiplying $[\mathfrak a]=g$ by $g^2$ gives $g^{-1}$, the other member. At $7$ both blocks are split and dualizing replaces $(\pi\mathcal O\subset\mathcal O,\ \mathfrak a\mathfrak q\subset\mathfrak a)$ by a pair which, after conjugating both blocks, is the same flag. The proof above does not use this explanation.
+\end{remark}
+
+\begin{corollary}\label{cor:integers}
+Let $m(t)=|\mathrm{Fib}(A(t))|$ for real $t>0$. For every positive rational $t$ there is a positive integer $j^*$ with $m(t)=m(j^*)$, obtained by flipping at every prime that divides the denominator of $t$. The product of the flips at all primes dividing $3\cdot7\cdot19\cdot ij$ is the full duality $L\mapsto L^\#$ up to scaling; on ratios it is $t\mapsto1/(57t)$ (when $7\nmid ij$ the flip at $7$ fixes both the ratio and the member).
+\end{corollary}
+
+\begin{proof}
+Write $t=j/i$ in lowest terms. For $p\mid i$, $v_p(t)<0$ becomes $-v_p(t)>0$, or $-1-v_p(t)\ge0$ at $p\in\{3,19\}$; the valuations at other primes are unchanged. By Corollary~\ref{cor:fibre}, Theorem~\ref{thm:F2}, and the fact that a homothety maps theta fibres bijectively, $m$ is unchanged at each step. The last statement follows by multiplying the factors of Theorem~\ref{thm:F2}; the primes dividing $25137\,(ij)^2$ are exactly those dividing $3\cdot7\cdot19\cdot ij$.
+\end{proof}
+
+The script checks the six matrices of Table~\ref{tab:witness} (checks S2: the two component identities, the $p$-power denominators, integrality of $Y(1,1)T$, the determinant, equality $T\Z^4=L+d'L^\#$ by Hermite normal forms, and agreement with the table of Theorem~\ref{thm:F2}), and rejects copies with one changed sign or a changed denominator. For the general case (check S3) it builds $D_pL_Y(i,j)=L+d'L^\#$ from the definition for $556$ choices of $(Y,i,j,p)$, with $p\in\{2,3,5,7,11,19\}$, a power $p^e$ in either $i$ or $j$ with $e\le5,4,3,3,2,2$ respectively, a cofactor in $\{1,2,3,5,7,10,13,19,21\}$ prime to $p$, and $\max(i,j)/\min(i,j)\le6000$ ($140$, $112$, $84$, $84$, $72$ and $64$ cases for the six primes); $278$ of them have $p\mid i$, i.e.\ a negative valuation of $t$, and $84$ have $p=7$. In every case an independent short-vector search finds an integral basis of $D_pL_Y(i,j)$ in which both component forms are exactly $c_0\frac{i}{i_p^2}X_0$ and $c_1\frac{j}{j_p^2}X_{Y'}$, finds none for the other member, and the matrix $C^{-1}TR'$ with a suitable unit rotation $R'$ reproduces the module. The three full dualities at $(i,j)=(1,1),(2,5),(7,3)$ return the member $A$ at $1/(57t)$.
+
+\section{Reconstruction at integer ratios}\label{sec:reconstruction}
+
+For a positive integer $j$ write $j=j'\,3^a7^c$ with $\gcd(j',21)=1$, and put
+\[
+N(j)=\begin{cases} j'\cdot3^{a+1}\cdot7^c,& a\ge2,\\ j'\cdot7^c,& a\le1.\end{cases}
+\]
+
+\begin{theorem}\label{thm:D}
+Let $j$ be a positive integer with $N(j)>49$. Every lattice with the theta series of $A(j)$ is isometric to $A(j)$ or to $B(j)$, and $A(j)\not\cong B(j)$.
+\end{theorem}
+
+Since $N(j)\le3j$, the hypothesis implies $j\ge17$. Fix $\Lambda\in\mathrm{Fib}(A(j))$. By Lemma~\ref{lem:competitor}, $\Lambda$ is an even lattice of rank four and determinant $25137j^2$.
+
+\subsection{Step 1: the hexagon}
+
+\begin{lemma}\label{lem:hexagon}
+For $j\ge4$ the lattice $A(j)$ has exactly six vectors of norm $14$, no nonzero vector of smaller norm, and no vector with norm strictly between $14$ and $42$. The same holds for $\Lambda$, and the six vectors of norm $14$ in $\Lambda$ span a primitive sublattice $H'$ with Gram matrix $\left(\begin{smallmatrix}14&7\\7&14\end{smallmatrix}\right)$.
+\end{lemma}
+
+\begin{proof}
+In the graph description, $Q[x]=Q[v]+j\,Q[w]$. If $w=0$ then $v\in H$, with norms $14(a^2+ab+b^2)\in\{0,14,42,56,\dots\}$. If $w\in\Kp\setminus K$ then $v\notin H$, so $Q[v]\ge2$ and $Q[w]\ge10$, giving $Q[x]\ge2+10j\ge42$. If $w\in K\setminus\{0\}$ then $Q[x]\ge70j$. These statements concern the theta series and so hold for $\Lambda$. Let $v,w\in\Lambda$ be non-proportional of norm $14$. Then $Q[v+w]+Q[v-w]=56$, both terms are norms of nonzero vectors, hence $\ge14$ and outside $(14,42)$; so they are $14$ and $42$ in some order and $B(v,w)=\pm7$. Thus $v\mp w$ (with the appropriate sign) has norm $14$; since there are exactly six vectors of norm $14$, they are $\pm v,\pm w,\pm(v\mp w)$, and they span a lattice $H'$ with Gram matrix $\left(\begin{smallmatrix}14&7\\7&14\end{smallmatrix}\right)$ of determinant $147$. An even binary lattice of minimum $14$ has determinant at least $\frac34\cdot14^2=147$, so the saturation of $H'$ is $H'$ itself.
+\end{proof}
+
+From now on identify $H'$ with $H$. Put $K=H^\perp\cap\Lambda$ and let $p_H,p_K$ be the orthogonal projections. The group $\Gamma=\Lambda/(H\oplus K)$ embeds into $H^\#/H$, of order $147$ and exponent $21$, via $p_H$, and into $K^\#/K$ via $p_K$, and
+\begin{equation}\label{eq:decomp}
+\theta_\Lambda=\sum_{\gamma\in\Gamma}\theta_{H+p_H(\gamma)}\,\theta_{K+p_K(\gamma)} .
+\end{equation}
+For $x\in\Lambda$, $p_H(x)\in H^\#$ has norm in $\frac2{21}\Z$, so $Q[p_K(x)]=Q[x]-Q[p_H(x)]\in\frac2{21}\Z$. Moreover $21p_K(x)\in K$, since $21p_H(x)\in H$.
+
+\subsection{Step 2: local information in the theta series}
+
+\begin{lemma}[cusp values]\label{lem:cusp}
+Let $L$ be an even lattice of rank $n$ and determinant $d$. For coprime integers $a$ and $c\ge1$ put $S_L(a,c)=\sum_{r\in L/cL}e(aQ[r]/2c)$. Then
+\[
+\lim_{y\to0^+}y^{n/2}\,\theta_L\!\left(\tfrac ac+iy\right)=\frac{S_L(a,c)}{c^n\sqrt d},
+\]
+where $\theta_L(\tau)=\sum_xe(\tau Q[x]/2)$. In particular $\theta_L$ determines every $S_L(a,c)$.
+\end{lemma}
+
+\begin{proof}
+$e(aQ[r]/2c)$ depends only on $r\bmod cL$, because $Q[r+cy]=Q[r]+2cB(r,y)+c^2Q[y]$ and $Q[y]$ is even. Split the sum over $L$ into the classes $r+cL$; on each class $\sum_{x\in r+cL}e^{-\pi yQ[x]}\sim y^{-n/2}/\operatorname{covol}(cL)=y^{-n/2}/(c^n\sqrt d)$ as $y\to0^+$ by Poisson summation. The determinant is determined by $\theta_L$ (Lemma~\ref{lem:competitor}).
+\end{proof}
+
+\begin{lemma}[odd Jordan scales]\label{lem:scales}
+Let $P$ be an odd prime and let $P^{s_1},\dots,P^{s_n}$ be the scales of a Jordan decomposition of $L\otimes\Z_P$. Then $|S_L(a,P^k)|=\prod_m P^{(k+\min(k,s_m))/2}$ for $P\nmid a$. Hence $\theta_L$ determines the multiset $\{s_m\}$.
+\end{lemma}
+
+\begin{proof}
+Diagonalize $L\otimes\Z_P=\perp_m\langle u_mP^{s_m}\rangle$ with units $u_m$. Since $L/P^kL\cong L_P/P^kL_P$, $S_L(a,P^k)$ is the product of the one-dimensional sums $\sum_{r\bmod P^k}e(au_mP^{s_m}r^2/2P^k)$. Such a sum equals $P^k$ if $s_m\ge k$, and otherwise $P^{s_m}$ times a quadratic Gauss sum modulo $P^{k-s_m}$ with unit coefficient, of modulus $P^{(k-s_m)/2}$. Knowing $\sum_m\min(k,s_m)$ for all $k\ge1$ determines $\#\{m:s_m\ge k\}$ for all $k$.
+\end{proof}
+
+\begin{lemma}[the prime $2$]\label{lem:two}
+For an even lattice $L$ let $\nu_2(L)$ be the least $2$-adic valuation of a nonzero norm of $L^\#$. Then $\theta_L$ determines $\nu_2(L)$.
+\end{lemma}
+
+\begin{proof}
+By Poisson summation $\theta_{L^\#}(s)=\sqrt d\,s^{-n/2}\theta_L(1/s)$, so $\theta_L$ determines the norms of $L^\#$.
+\end{proof}
+
+The native local data are read off from the graph description: away from $7$ the native lattice is $H\oplus jK$ locally, with $\det H=147=3\cdot7^2$ and $\det \Kp=171=3^2\cdot19$, and $\Kp\otimes\Z_3$ has scales $(0,2)$. The resulting native Jordan scales of $A(j)$ are $(0,0,v,v)$ at a prime $P\nmid 2\cdot3\cdot7\cdot19$ with $P^v\parallel j$, $(0,0,b,b+1)$ at $19$ with $19^b\parallel j$, $(0,1,a,a+2)$ at $3$, and $(0,0,c+1,c+1)$ at $7$; at $2$ the binary part $j\Kp\otimes\Z_2$ is $2^v$ times an even unimodular lattice when $2^v\parallel j$, so $\nu_2(A(j))=1-v$ for $v\ge1$. (Checks S8 of the script compare these scales with the invariant factors of $A(j)$ for sample $j$.)
+
+\begin{proposition}\label{prop:step}
+For every $x\in\Lambda$, $Q[p_K(x)]=\frac2{21}\,n$ with $n\in\Z$ divisible by $N(j)$.
+\end{proposition}
+
+\begin{proof}
+We already know $n\in\Z$. We treat the primes dividing $N(j)$ one at a time.
+
+\emph{$P=2$, $2^v\parallel j$, $v\ge1$.} $H$ is even with odd determinant, hence even unimodular at $2$, so $\Lambda_2=H_2\perp K_2$ and $p_K(\Lambda)_2=K_2$. The binary $\Z_2$-lattice $K_2$ has determinant of valuation $2v$. It is either $2^v$ times an even unimodular lattice, or $2^v$ times an odd unimodular lattice, or $\langle2^eu\rangle\perp\langle2^fu'\rangle$ with $e<v<f$; the least valuation of a norm of $K_2^\#$ is then $1-v$, $-v$ or $-f$ respectively, while norms of $H_2^\#=H_2$ have valuation $\ge1$. By Lemma~\ref{lem:two} the value is the native $1-v$, so $K_2=2^vE$ with $E$ even, and $v_2(Q[p_Kx])\ge v+1$, i.e.\ $v_2(n)\ge v$.
+
+\emph{$P\nmid2\cdot3\cdot7$, $P^v\parallel j$ (this includes $P=19$).} $H$ is unimodular at $P$, so $\Lambda_P=H_P\perp K_P$ and the scales of $K_P$ are those of $\Lambda_P$ with $(0,0)$ removed. By Lemma~\ref{lem:scales} they are the native $(v,v)$, or $(b,b+1)$ at $19$. Hence $v_P(Q[p_Kx])\ge v$ and $v_P(n)\ge v$.
+
+\emph{$P=3$, $a\ge2$.} $H_3=\langle h\rangle\perp\langle h'\rangle$ with $Q[h]$ a unit and $Q[h']=3u'$, $u'$ a unit. A vector of unit norm splits off an integral $\Z_3$-lattice: $\Lambda_3=\langle h\rangle\perp\Lambda'$, and $\Lambda'$ has the scales $(1,a,a+2)$ by Lemma~\ref{lem:scales}. In an orthogonal basis $w_1,w_2,w_3$ of $\Lambda'$ with norms $3\varepsilon_1,3^a\varepsilon_2,3^{a+2}\varepsilon_3$ write $h'=\sum c_kw_k$. Then $3u'=Q[h']\equiv3\varepsilon_1c_1^2\pmod9$ since $a\ge2$, so $c_1$ is a unit. As $B(h',\Lambda')\subset3\Z_3=Q[h']\Z_3$, the vector $h'$ splits off $\Lambda'$ as well. Hence $\Lambda_3=H_3\perp K_3$, there is no glue at $3$, $K_3$ has scales $(a,a+2)$, and $v_3(Q[p_Kx])\ge a$, i.e.\ $v_3(n)\ge a+1$.
+
+\emph{$P=7$, $c\ge1$.} By Lemma~\ref{lem:scales}, $\Lambda_7=U\perp7^{c+1}V$ with $U,V$ unimodular of rank two. Since $-3$ is a square modulo $7$, $H_7$ is $7$ times a hyperbolic plane: it has a basis $h_1,h_2$ with $Q[h_1]=Q[h_2]=0$ and $B(h_1,h_2)=7$. Let $u_i$ be the $U$-component of $h_i$. Then $Q[u_i]\equiv0$ and $B(u_1,u_2)\equiv7\pmod{7^{c+1}}$. If $U$ were anisotropic, $Q[u_i]\equiv0\pmod7$ would force $u_i\in7U$ and $B(u_1,u_2)\in49\Z_7$, which is impossible. So $U$ is hyperbolic with a basis $e,f$, $Q[e]=Q[f]=0$, $B(e,f)=1$; write $u_i=\alpha_ie+\beta_if$. Not both $u_i$ lie in $7U$; after exchanging $e,f$ and the indices, $\alpha_1$ is a unit. Then $2\alpha_1\beta_1\equiv0$ gives $v_7(\beta_1)\ge c+1$; $\alpha_1\beta_2+\alpha_2\beta_1\equiv7$ gives $v_7(\beta_2)=1$; and $2\alpha_2\beta_2\equiv0$ gives $v_7(\alpha_2)\ge c$. For $x=\xi e+\eta f+w\in K_7$ ($w\in7^{c+1}V$) the conditions $B(x,h_i)=0$ read $\xi\beta_i+\eta\alpha_i\equiv0\pmod{7^{c+1}}$; the first gives $v_7(\eta)\ge c+1$ and then the second gives $v_7(\xi)\ge c$. Hence $Q[K_7]\subset7^{c+1}\Z_7$. Since $21p_K(x)\in K$, $v_7(Q[p_Kx])\ge c-1$, i.e.\ $v_7(n)\ge c$.
+
+The conditions at different primes combine to $N(j)\mid n$.
+\end{proof}
+
+\subsection{Step 3: the coset table of the hexagon}
+For $\gamma\in H^\#/H$ let $\varphi_\gamma=\sum_{x\in H+\gamma}q^{21Q[x]/2}$; the exponents are integers, i.e.\ norms are measured in units of $2/21$. In the coordinates $\gamma=(xe_1+ye_2)/21$ the classes are the pairs $(x,y)$ modulo $21$ with $x\equiv y\pmod3$, and the exponent of $(x,y)$ (for integer representatives) is $(x^2+xy+y^2)/3$.
+
+\begin{lemma}[coset table]\label{lem:cosets}
+\begin{enumerate}[label=(\alph*)]
+\item The $147$ classes have exactly $20$ distinct series $\varphi_\gamma$, and the partition by series is the partition into orbits of $\Aut(H)$ (of order $12$), with orbit sizes $1,2$, twelve times $6$ and six times $12$.
+\item The $20$ series, truncated to exponents $0,1,\dots,49$, are linearly independent; truncated to $0,\dots,48$ they have rank $19$. The $20\times20$ minor on the exponents
+\[
+0,1,3,4,7,9,12,13,16,19,21,25,27,28,31,36,37,39,43,49
+\]
+has determinant $\pm24$.
+\item The series of the zero class is shared by no other class. The series of the glue class $g=(3,6)$, which begins $q^{21}+q^{63}+q^{84}+q^{147}+\cdots$ (norms $2,6,8,14$), is shared by exactly twelve classes: the six nonzero multiples of $g$ and the six nonzero multiples of its mirror image $(6,3)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A finite computation (checks S5), carried out once with the orbit representatives of the script and once with the row representatives of an independently computed table supplied with the archive (\pkg{check/inputs/FINITE.json}); both give determinant $24$ in absolute value. Equality of series within an orbit is exact, because $\Aut(H)$ acts by isometries; distinct orbits already differ below exponent $400$.
+\end{proof}
+
+\begin{proposition}\label{prop:deconv}
+If $N(j)>49$, then $\Gamma$ is one of the two lines $\langle g\rangle$, $\langle\bar g\rangle$ of order seven in $H^\#/H$, and
+\[
+\theta_K=\theta_{jK_A},\qquad \theta_{p_K(\Lambda)}=\theta_{j\Kp_A}.
+\]
+\end{proposition}
+
+\begin{proof}
+Group \eqref{eq:decomp} by the twenty series: $\theta_\Lambda=\sum_{w=1}^{20}\varphi_w\,C_w$ with $C_w=\sum_{\gamma:\,\varphi_{p_H\gamma}=\varphi_w}\theta_{K+p_K(\gamma)}$. By Proposition~\ref{prop:step}, in units of $2/21$ every $C_w$ is supported on the multiples of $N=N(j)$. The native lattice $A(j)$ gives a decomposition of the same series of the same kind: its kernel norms are multiples of $2j$, and $N\mid21j$. Suppose the two families $(C_w)$ and $(C_w^{\mathrm{nat}})$ differ, let $d_w=C_w-C_w^{\mathrm{nat}}$, and let $m$ be the least exponent at which some $d_w$ is nonzero. For $0\le h<N$ the coefficient of $q^{m+h}$ in $\sum_w\varphi_wd_w=0$ is $\sum_w\varphi_w[h]\,d_w[m]$, because every other contribution has exponent at least $m+N$. As $N\ge50$, Lemma~\ref{lem:cosets}(b) forces $d_w[m]=0$ for all $w$, a contradiction. Hence $C_w=C_w^{\mathrm{nat}}$ for all $w$. In $A(j)$ the glue classes are $0$ and the six multiples of $g$, so
+\[
+C_{0}=\theta_{jK_A},\qquad C_{g}=\theta_{j\Kp_A}-\theta_{jK_A},\qquad C_w=0\ \text{otherwise}.
+\]
+Every $\theta_{K+p_K(\gamma)}$ is a nonzero series with nonnegative coefficients, so each $\gamma\in\Gamma$ has $p_H(\gamma)$ in the zero class or in one of the twelve classes of Lemma~\ref{lem:cosets}(c). A subgroup contained in the union of two lines meeting in $0$ lies in one of them, and $\Gamma\ne0$ because $C_g\ne0$. Thus $\Gamma$ is a line of order seven, $\theta_K=C_0$, and $\theta_{p_K(\Lambda)}=\sum_{\gamma\in\Gamma}\theta_{K+p_K(\gamma)}=C_0+C_g$.
+\end{proof}
+
+\subsection{Step 4: the two flags}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+By Proposition~\ref{prop:deconv}, $\Kp_\Lambda=p_K(\Lambda)$ and $K$ have the theta series of $j\Kp$ and $jK$. A positive definite binary lattice is determined up to isometry by its theta series (by the values it represents, \cite{Watson1979}; Watson credits Delone \cite{Watson1980}). Hence $\Kp_\Lambda\cong j\Kp$ and $K\cong jK$, and $[\Kp_\Lambda:K]=|\Gamma|=7$. By Lemma~\ref{lem:flags}, $K$ is one of the two sublattices of index seven of $\Kp_\Lambda$ that are isometric to $jK$. A reflection of the hexagonal plane exchanges the two lines of Lemma~\ref{lem:cosets}(c); applying it on that plane and the identity on the other, we may assume $p_H(\Lambda)=H+\Z g=\Ap$. Now $\Lambda$ is the graph of an isomorphism $\Ap/H\to\Kp_\Lambda/K$, and by Section~\ref{sec:geometry} its isometry class is determined by the flag. The two flags give $A(j)$ and $B(j)$.
+
+If $\sigma:A(j)\to B(j)$ were an isometry, it would preserve the six vectors of norm $14$, hence $H$, the kernel and the projection to the binary plane. Its restriction would be an isometry $j\Kp_A\to j\Kp_B$ mapping $jK_A$ onto $jK_B$, which Lemma~\ref{lem:flags} excludes.
+\end{proof}
+
+\begin{remark}
+The threshold is where this argument stops: with $N\le49$ the step $N$ is at most $49$ and the truncated series have rank $19$ on the exponents $0,\dots,48$. Nothing is claimed about sharpness for the theorem itself.
+\end{remark}
+
+\begin{corollary}\label{cor:noniso}
+For every real $t>0$, $A(t)\not\cong B(t)$.
+\end{corollary}
+
+\begin{proof}
+For irrational $t$ an isometry is an integral $U$ with $U^{\mathsf T}(X_0+tX_A)U=X_0+tX_B$; comparing rational and irrational parts gives $U^{\mathsf T}A(1)U=B(1)$, which is false (Section~\ref{sec:example}). For rational $t$, isometries commute with $D_p$ (Lemma~\ref{lem:Dp-formal}(b)), so by Theorem~\ref{thm:F2} it suffices to treat the integer $j^*$ of Corollary~\ref{cor:integers}. For $j^*\ge4$ use the second part of the proof above, which only needs Lemma~\ref{lem:hexagon}. For $j^*\in\{1,2,3\}$ the script finds no isometry between $A(j^*)$ and $B(j^*)$ by an exhaustive short-vector search (checks S1).
+\end{proof}
+
+\section{The exceptional integers and the rational case}\label{sec:exceptions}
+
+\begin{lemma}\label{lem:E}
+$N(j)\le49$ exactly for the $67$ integers
+\[
+E=M\cup3M\cup\{9\},\qquad M=\{m\le49:\gcd(m,21)=1\}\cup\{7,14,28,35,49\},
+\]
+namely $1$--$17$, $19$--$26$, $28$--$35$, $37$--$44$, $46$--$49$, $51$, $57$, $60$, $66$, $69$, $75$, $78$, $84$, $87$, $93$, $96$, $102$, $105$, $111$, $114$, $120$, $123$, $129$, $132$, $138$, $141$, $147$. The largest is $147$.
+\end{lemma}
+
+\begin{proof}
+$N(j)\ge j'$, $N(j)\ge7^c$, and $N(j)\ge3^{a+1}$ if $a\ge2$. So $N(j)\le49$ forces $j'\le49$, $c\le2$, and either $a\le1$ or $a=2$ with $j'=1$, $c=0$, i.e.\ $j=9$. For $a\le1$ the condition is $j'7^c\le49$, which gives $M$ for $a=0$ and $3M$ for $a=1$. The script enumerates all $j\le21609=49\cdot9\cdot49$ as a check (S7).
+\end{proof}
+
+At each $j\in E$ the multiplicity was decided by two exact programs, with independently written branching logic, that reconstruct every lattice with a given theta series. Both are \emph{scalar inverse readers}: starting from the series alone, they grow a primitive sublattice one shortest vector at a time. The norm of the next vector is the first exponent whose coefficient exceeds the count of the current sublattice; each inner product with an earlier basis vector $v$ is bounded by $Q[v]/2$ by minimality, and the norms of both $y\pm v$ must occur in the series; a nearest-plane estimate shows that the sublattice is saturated through rank three, so that a saturation index above one can occur only at the last step, where it is at most two and is covered by testing the fifteen classes of half-vectors (a branch kept as a safeguard; Remark~\ref{rem:sat2} shows that it is never needed). Every branch is followed to a full-rank Gram matrix, which is tested for determinant, positivity, agreement of theta series and isometry with $A$ or $B$. Appendix~\ref{app:readers} proves that this tree contains every competitor (Proposition~\ref{prop:complete}).
+
+\begin{enumerate}[label=(\Roman*)]
+\item Program I, the first scalar reader of the project, was run unchanged at the original integers $(i,j)=(1,j)$, $j\in E$. At all $67$ it returned only $A(j)$ and $B(j)$ with no unresolved branch.
+\item Program II, a branching reader written independently of program I and combined with an exact integer ellipsoid enumerator, was run at a flip image $t^*\in[1/456,8]$ of each $j$ (Appendix~\ref{app:E}); by Corollary~\ref{cor:fibre} and Theorem~\ref{thm:F2} the multiplicity is the same. At all $67$ it found both native classes, no other class, no unresolved Gram matrix and no exhausted extension cutoff.
+\end{enumerate}
+The branching logic of the two programs was written by different members of the project; their lattice-point enumerators come from the same author.
+
+Both programs are included in the archive as literal copies of the code that produced the recorded decisions, executed unchanged, together with portable drivers that need only the Python standard library (Section~\ref{sec:repro}); the one library function that program~II calls, an integer factorization, is supplied by an exact standard-library replacement. The drivers rerun program~I at all $67$ integers and program~II at all $67$ flip images, prove each identification with $A$ or $B$ by an explicit integral matrix that is checked exactly, and compare every decision and its branch statistics with the recorded runs. A dropped branch need not change the final answer (both native classes can still be found), which is why the drivers compare the branch statistics and not only the classes found; for program~I the record was produced by the same code, so this comparison shows faithful regeneration, while the independence lies in program~II. The drivers certify $796$ identifications of program~I and $5{,}248$ of program~II by explicit integral matrices. At $16$ of the flip images program~II also meets $48$ candidates each whose theta series agree with the target through its working bound but which are isometric to neither member; it rejects each of these $768$ at a later coefficient, and the driver confirms each rejection with an independent enumeration. Each of the $67$ flip chains is also computed directly ($D_pL=L+mL^\#$, then rescaled) and certified isometric to the member at $t^*$.
+
+\begin{theorem}\label{thm:rational}
+For every rational $t>0$, $\mathrm{Fib}(A(t))=\{A(t),B(t)\}$ with $A(t)\not\cong B(t)$.
+\end{theorem}
+
+\begin{proof}
+By Corollary~\ref{cor:integers}, $m(t)=m(j^*)$ for an integer $j^*$. If $N(j^*)>49$, Theorem~\ref{thm:D} gives $m(j^*)=2$. Otherwise $j^*\in E$ and the readings (I), (II) give $m(j^*)=2$. The two classes at $t$ are $A(t)$ and $B(t)$, which are not isometric by Corollary~\ref{cor:noniso}.
+\end{proof}
+
+\section{Irrational ratios}\label{sec:irrational}
+
+\begin{theorem}\label{thm:irrational}
+For irrational $t>0$, $\mathrm{Fib}(A(t))=\{A(t),B(t)\}$.
+\end{theorem}
+
+\begin{proof}
+Let $\Lambda\in\mathrm{Fib}(A(t))$; it has rank four. Every norm of $A(t)$ has the form $a+tb$ with even integers $a,b\ge0$, and this expression is unique because $t$ is irrational. In a basis of $\Lambda$, write each of the four basis norms and the six norms of pairwise sums in this form; polarization gives even integral symmetric matrices $U,V$ with Gram matrix $U+tV$. By rational independence every vector $x$ has $Q[x]=U[x]+tV[x]$ with the unique coefficients, so $U$ and $V$ are positive semidefinite, $U+V$ is positive definite, and the two-variable representation numbers of $(U,V)$ equal those of $(X_0,X_A)$. In particular $U+V$ has the theta series of $A(1)$, so by Theorem~\ref{thm:rational} at $t=1$ (note $1\in E$) we have $U+V\cong A(1)$ or $B(1)$; choose a basis with $U+V=A(1)$ or $B(1)$; say $U+V=Y(1)$ with $Y\in\{A,B\}$. On the eight shells of $Y(1)$ of norms $12,14,16,18,20,26,30,32$, all native vectors have the same second coefficient $b$, namely $X_Y[x]=10,0,10,10,18,18,22,18$ respectively, on both members. Since the two-variable representation numbers of $(U,V)$ and $(X_0,X_Y)$ agree, every $x\in\Z^4$ with $Y(1)[x]=n$ on one of these shells has $V[x]=b(n)$. Table~\ref{tab:tenvec} lists ten such vectors for each member (norms $12,14,14,14,16,18,20,26,30,32$). The conditions $V[x]=b$ are ten linear equations in the ten entries of $V$; their determinant is $\pm64$ on both members, and $V=X_Y$ is a solution. Hence $V=X_Y$ and $U=Y(1)-X_Y=X_0$, so $\Lambda\cong Y(t)$.
+\end{proof}
+
+\input{tables/tenvec.tex}
+
+The program \pkg{reproduce/p2reader141/tenvec.py} recomputes the eight shells, the ten vectors, both determinants and the unique solutions; with a damaged coefficient $b$ it rejects the system. Kitaoka's theorem \cite[Theorem~1(ii)]{Kitaoka1971}, which places theta-equal even lattices of odd level in one genus, gives a second route to the classification at $t=1$ through Remark~\ref{rem:genus}; we do not use it.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Theorems~\ref{thm:rational} and \ref{thm:irrational} with Corollary~\ref{cor:noniso}.
+\end{proof}
+
+\section{Two controls}\label{sec:controls}
+
+\subsection{An upper-tail prime power}
+Take $j=3^7=2187$. Then $a=7$, $N(j)=3^8=6561$, and the step in Proposition~\ref{prop:step} is $2N/21=4374/7$, far above the independence range of Lemma~\ref{lem:cosets}; by the case $P=3$ of Proposition~\ref{prop:step} there is no glue at $3$. Theorem~\ref{thm:D} applies directly. Program I, run at $(1,2187)$ after the prediction ``exactly $A$ and $B$'' had been recorded, returned exactly these two classes, as it did at $j=7^4=2401$ ($N=2401$) and at eleven further ratios up to $7203$. These thirteen readings are included in the archive as records (\pkg{check/inputs/R137\_POINT\_B.json}); the script checks them as records (S7) but does not rerun them. The flip at $3$ carries $A(2187)$ to a multiple of $B(3^{-8})$; the script verifies this module identity (check S4).
+
+\subsection{A mixed denominator}
+Take $t=11/84=11/(2^2\cdot3\cdot7)$ on the member $A$. The flips at $2$, $3$ and $7$ give
+\[
+\tfrac{11}{84}\ \xrightarrow{\,2\,}\ \tfrac{44}{21}\ \xrightarrow{\,3\,}\ \tfrac{44}{7}\ \xrightarrow{\,7\,}\ 308,
+\]
+and the flip at $3$ exchanges the members. The script computes $L^\#\cap L[1/42]$ for $L=A(84,11)$ directly and finds a basis in which the component forms are exactly $\frac1{1764}X_0$ and $\frac{11}{63}X_B$, i.e.\ $\frac1{1764}B(1,308)$, and none for the member $A$ (check S4). Since $308=2^2\cdot7\cdot11$ has $N(308)=308>49$, Theorem~\ref{thm:D} decides $t=11/84$.
+
+\section{Reproduction}\label{sec:repro}
+
+The accompanying archive contains every program and every finite input used in this paper, with SHA-256 digests of all files; its \pkg{README.md} gives the exact commands and Appendix~\ref{app:archive} lists its contents. All programs need only Python~3 and its standard library, use exact arithmetic, print one line per check and exit with code $0$ only if every check passes. From the root of the archive:
+\begin{center}
+\begin{tabular}{ll}
+\texttt{python3 -I -B check/check\_example.py} & Section~\ref{sec:check-example}\\
+\texttt{python3 -I -B check/check\_paper2.py} & \NChecks\ checks, S1--S8 below\\
+\texttt{python3 -I -B check/check\_index\_two.py} & Appendix~\ref{app:index}\\
+\texttt{python3 -I -B check/check\_genus.py} & Remark~\ref{rem:genus}\\
+\end{tabular}
+\end{center}
+and the readers in \pkg{reproduce/p2reader141/} rerun program~I at the $67$ exceptional integers, program~II at their $67$ flip images and the ten-vector systems of Section~\ref{sec:irrational} (exact commands in its \pkg{README.md}). The full run of \pkg{check\_paper2.py} took \FullSeconds\ seconds on one core of the project machine (Windows, CPython 3.11), almost all of it in the $556$ general transport cases; \texttt{--quick} runs a subset in about twenty seconds. The other three checks take seconds. Recorded results are included, with a comparison script that ignores only run-environment fields (run times, the Python version and the Windows console handle).
+
+The checks cover: the native Gram matrices, determinant polynomial, level, theta series through $q^{340}$ and two-variable counts, the nonisometry witnesses at $j=1,2,3$, and the index-three placement (S1); the six partial-dual bases and two damaged copies (S2); the transport rule in $556$ cases (S3); the mixed-denominator, upper-tail and full-duality controls (S4); the coset table, its rank on $0..49$ and $0..48$, the minor and the glue classes (S5); the flag table and the isometries of the binary projections (S6); the exceptional set and the agreement of both recorded programs and of the thirteen tail readings with it (S7); the native odd Jordan scales (S8).
+
+What is a hand argument and what is computation: Sections~\ref{sec:geometry}--\ref{sec:reconstruction} are proved by hand except for the finite tables of Lemmas~\ref{lem:flags} and \ref{lem:cosets}, which the script recomputes. The witnesses of Table~\ref{tab:witness} are checked, not derived, by the script. The $67$ readings are computations by the two programs of Section~\ref{sec:exceptions}, whose completeness is proved in Appendix~\ref{app:readers}; \pkg{check\_paper2.py} checks their recorded outcomes and that they cover $E$, and the readers in \pkg{reproduce/} rerun both programs from the beginning. Section~\ref{sec:irrational} is proved by hand except for the ten-vector systems of Table~\ref{tab:tenvec}, which the readers recompute. Appendix~\ref{app:index} is a hand reduction to a finite search, which \pkg{check\_index\_two.py} repeats. The mass used in Remark~\ref{rem:genus} is not recomputed; that remark is not used in any proof.
+
+\section{Earlier work}\label{sec:prior}
+
+Kitaoka's genus theorem \cite{Kitaoka1971} gives the second route at $t=1$ mentioned in Section~\ref{sec:irrational}. The transformation law behind Theorem~\ref{thm:F1} is classical; see \cite[Theorem 5]{RainsSloane1998}. The correspondence between binary forms and ideal classes of orders used in Remark~\ref{rem:arith} is \cite[\S7]{Cox}.
+
+We compared the family with the published four-dimensional constructions that we could identify. Schiemann's pair \cite{Schiemann1990} has determinant and level $1729$, and the pair of Earnest and Nipp \cite{EarnestNipp1991} has determinant $84721=7^2\cdot1729$; the native determinants $25137(ij)^2=57(21ij)^2$ lie in the square class of $57$, so no rational member is similar to either. An irrational member is not similar to any lattice with a rational Gram matrix either: the ratio of the norms $14$ and $2+10t$ of $e_1$ and $e_4$ in $A(t)$ would have to be rational, and $B(t)$ has the same norms. The two lattices of Conway and Sloane's four-parameter family \cite[Theorem 1]{ConwaySloane1992} have a common sublattice of index two in each, for every choice of weights; by Proposition~\ref{prop:family}(c) the least relative index of our pair is three at every ratio (Appendix~\ref{app:index}), so no member of our family is a Conway--Sloane pair. The two-parameter family printed in \cite[remark (x)]{ConwaySloane1992} has determinant $(a^2-90b^2)^2$, a square, so its rational members are not similar to ours. At an irrational ratio $t$ the smallest rational subspace of symmetric matrices containing $X_0+tX_A$ is $\langle X_0,X_A\rangle_\Q\otimes\R$; an integral change of basis and a real scaling carry it to the corresponding subspace of the other Gram matrix. So a similarity of an irrational member with a member of that family would carry the positive rational point $X_0+X_A$ of our pencil to a positive rational point of theirs, and their determinant square classes differ. Rank-four norm forms of quaternion algebras, such as Shiota's example \cite[Remark 4.2]{Shiota1991}, have square determinant class. Nipp's tables of quaternary forms \cite{Nipp} stop at discriminant $1732$, below $25137$. Since the least relative index is three, the pair is also outside the classification of theta-equal Kneser $2$-neighbours in the author's companion preprint \cite{Paper1}.
+
+This manuscript is also distinct from the author's earlier release \cite{ExactThree}, which treats a different family: a tensor construction over the Eisenstein integers that attaches to each positive definite integral binary form $M$ three even lattices of rank four with equal theta series, each of determinant $(27\det M)^2$, and proves that for generic integral $M$ there are exactly three isometry classes with that theta series. Those determinants are squares, while ours lie in the square class of $57$, so no member of that family is similar to a rational member of ours, and by the argument above no irrational member of ours is similar to a lattice with a rational Gram matrix. The two results also give different multiplicities: three there, two here.
+
+These comparisons separate the named examples. They do not exclude that the pair or its two-parameter family appeared elsewhere, in other coordinates or as a special case of a more general gluing identity. A precise question for a specialist is whether the unordered pair $\{A(1,1),B(1,1)\}$, or the family $\{A(i,j),B(i,j)\}$ of determinant square class $57$ and least relative index three, has been described before. We make no claim of priority.
+
+\section{Use of AI and attribution}\label{sec:ai}
+This research was carried out with substantial assistance from AI systems from more than one developer, which acted as researchers, programmers and internal referees under the direction of the project's owner. The family, the proofs, the programs and this manuscript were produced in that setting; in particular the reduction to integers and the reconstruction argument of Sections~\ref{sec:family-duality}--\ref{sec:reconstruction} were first written by an AI researcher of the project and then checked independently by others, and this manuscript was drafted by an AI assistant. The internal reviews mentioned here were made by AI systems. In particular, working from the project's internal notes and independently of this manuscript, an AI referee from a different developer re-derived Sections~\ref{sec:duality}--\ref{sec:exceptions} with its own code, ruled each step proved and found no material defect; a further AI reader checked the statements and numbers of a draft of this manuscript. No independent human review of the arguments has been completed. Every computation used in the proofs can be repeated from the accompanying archive (Section~\ref{sec:repro}). Historical priority is not settled (Section~\ref{sec:prior}); we make no claim of precedence, and corrections and references are welcome.
+
+\appendix
+
+\section{The six partial-dual bases}\label{app:witness}
+
+\begin{table}[ht]
+\small
+\[
+\begin{array}{ll}
+T_{A,3}=\frac19\begin{pmatrix}3&-3&0&0\\3&6&0&3\\0&0&-3&-1\\0&0&0&-3\end{pmatrix}\ (\to B) &
+T_{B,3}=\frac19\begin{pmatrix}3&-3&0&0\\3&6&0&3\\0&0&-3&1\\0&0&0&-3\end{pmatrix}\ (\to A)\\[6ex]
+T_{A,7}=\frac17\begin{pmatrix}-1&-3&-3&-2\\-2&1&-6&-2\\0&0&-7&-2\\0&0&21&7\end{pmatrix}\ (\to A) &
+T_{B,7}=\frac17\begin{pmatrix}-1&-3&-3&-3\\-2&1&-6&-4\\0&0&-14&-9\\0&0&21&14\end{pmatrix}\ (\to B)\\[6ex]
+T_{A,19}=\frac1{19}\begin{pmatrix}0&19&6&9\\-19&-19&12&-1\\0&0&11&7\\0&0&-42&-25\end{pmatrix}\ (\to B) &
+T_{B,19}=\frac1{19}\begin{pmatrix}0&19&6&7\\-19&-19&12&-5\\0&0&25&7\\0&0&-42&-11\end{pmatrix}\ (\to A)
+\end{array}
+\]
+\caption{The bases of $D_pL_Y(1,1)$, as columns, with the target member. They satisfy $T^{\mathsf T}X_0T=c_0X_0$ and $T^{\mathsf T}X_YT=c_1X_{Y'}$ with $(c_0,c_1)=(\frac13,\frac19)$, $(\frac17,\frac17)$, $(1,\frac1{19})$ at $p=3,7,19$.}\label{tab:witness}
+\end{table}
+
+\section{The exceptional integers and their flip images}\label{app:E}
+
+For each $j\in E$ the table gives the primes at which program II flipped and the resulting ratio $t^*\in[1/456,8]$ (the member changes for each flip at $3$ or $19$).
+
+\input{tables/exceptions.tex}
+
+\section{Relative indices one and two}\label{app:index}
+
+Write $A(u)=X_0+uX_A$ and $B(u)=X_0+uX_B$ for real $u>0$. A placement of $B(u)$ on $A(u)$ (Section~\ref{sec:placements}) is given in coordinates by a real matrix $\Phi$ with $\Phi^{\mathsf T}A(u)\Phi=B(u)$ and $\Phi\Z^4$ commensurable with $\Z^4$; then $\Phi$ is rational.
+
+\begin{lemma}\label{lem:transport}
+If the relative index $[\Phi\Z^4:\Z^4\cap\Phi\Z^4]$ is $1$ or $2$, then $M=k\Phi$ with $k\in\{1,2\}$ is an integral matrix with $M^{\mathsf T}A(u)M=k^2B(u)$, a \emph{transport of denominator $k$}.
+\end{lemma}
+
+\begin{proof}
+If the index is $k$, then $k\Phi\Z^4\subset\Z^4$. (Conversely, for $k=2$ the index equals $2^{r}$ with $r$ the rank of $M\bmod2$, since $\Phi x\in\Z^4$ exactly when $Mx\in2\Z^4$; index two means $r=1$.)
+\end{proof}
+
+\begin{proposition}\label{prop:index}
+For every real $u>0$ there is no transport of denominator $1$ or $2$, of any rank modulo $2$. Hence no placement of $B(u)$ on $A(u)$ has relative index one or two.
+\end{proposition}
+
+\begin{proof}
+The matrices $X_0,X_A,X_B$ are even, integral and positive semidefinite. The kernel of $X_0$ in $\Z^4$ is spanned by $y_1=(0,0,1,0)$ and $y_2=(1,2,4,-7)$, with $X_B[y_1]=126$, $X_B[y_2]=70$; the kernel of $X_A$ and of $X_B$ is spanned by $e_1,e_2$, with $X_0[e_1]=X_0[e_2]=14$. The two kernels are complementary, and they are orthogonal for every $A(u)$ and every $B(u)$.
+
+\emph{(a) Maps preserving both components.} If $M^{\mathsf T}X_0M=k^2X_0$ and $M^{\mathsf T}X_AM=k^2X_B$, then $M$ is a transport at $u=1$. A complete enumeration of the integral $M$ with $M^{\mathsf T}A(1)M=k^2B(1)$ finds none for $k=1$ and none for $k=2$ (for $k=3$ it finds exactly four, $\pm3\phi$ and two maps valid at $u=1$ only).
+
+\emph{(b) Irrational $u$.} $M$ is integral, so $M^{\mathsf T}X_0M-k^2X_0+u\,(M^{\mathsf T}X_AM-k^2X_B)=0$ splits into its two rational parts, and (a) applies.
+
+\emph{(c) Small $u$.} For $y\in\{y_1,y_2\}$ we have $X_0[My]\le A(u)[My]=k^2B(u)[y]=k^2u\,X_B[y]\le126k^2u$. If $126k^2u<2$, the even integer $X_0[My]\ge0$ vanishes, so $M$ maps $\ker X_0$ into $\ker X_0$. Being invertible and a similitude from $B(u)$ to $A(u)$, $M$ then maps the $B(u)$-orthogonal complement $\ker X_B$ of $\ker X_0$ onto the $A(u)$-orthogonal complement $\ker X_A$. Writing $z=x+y$ with $x\in\ker X_B$, $y\in\ker X_0$, the identity $A(u)[Mz]=k^2B(u)[z]$ reads $X_0[Mx]-k^2X_0[x]=u\,(k^2X_B[y]-X_A[My])$ for all $x,y$, so both sides vanish and $M$ preserves both components; (a) excludes it. This covers $u<1/63$ for $k=1$ and $u<1/252$ for $k=2$.
+
+\emph{(d) Large u.} For $y\in\{e_1,e_2\}$, $u\,X_A[My]\le A(u)[My]=k^2X_0[y]=14k^2$, so $X_A[My]=0$ when $u>7k^2$, and the argument of (c) with the roles of the kernels exchanged applies. This covers $u>7$ for $k=1$ and $u>28$ for $k=2$.
+
+\emph{(e) The closed middle ranges} $[1/63,7]$ for $k=1$ and $[1/252,28]$ for $k=2$. On a closed interval $[l,h]$ we have $A(u)\ge A(l)$ and $B(u)\le B(h)$ in the semidefinite order. Fix a basis $w_1,\dots,w_4$ of $\Z^4$. Every column $x_j=Mw_j$ satisfies $A(l)[x_j]\le k^2B(h)[w_j]$, a finite ellipsoid that is enumerated exactly. The four diagonal and six off-diagonal conditions $x_a^{\mathsf T}A(u)x_b=k^2w_a^{\mathsf T}B(u)w_b$ are affine in $u$: each holds identically, determines one rational $u$ (kept only if $l\le u\le h$), or has no solution, and columns are combined only when their determined values agree. The two ranges are covered by $16$ and $22$ closed intervals in geometric progression with ratio $3/2$, endpoints included. No interval admits a transport, for $k=1$ or for $k=2$ of any rank.
+\end{proof}
+
+The program \pkg{check/check\_index\_two.py} checks the kernels, norms and thresholds of (c) and (d), the complete lists in (a), the two covers and the search (e), with three positive controls on the same covers: $A(u)$ against itself returns exactly $\pm I$ for $k=1$ and exactly $\pm2I$ for $k=2$ on every interval, and $A(u)$ against $B(u)$ for $k=3$ returns $\pm3\phi$ on every interval and maps of rank two modulo $3$ only at $u=1/9,1/3,1,3$. With \texttt{--damaged} it replaces $X_B$ by $X_A$, and the two searches of (e) then fail, as they must. The interval search is the routine \pkg{trans134.py} of the archive, which reduces the basis $w_j$ for $B$ at the midpoint of each interval.
+
+\section{Completeness of the scalar inverse readers}\label{app:readers}
+
+Let $\Lambda$ be an even lattice of rank four whose theta series $\theta=\sum r(n)q^n$ and determinant $d$ are known (Lemma~\ref{lem:competitor}). For a sublattice $L$ write $r_L(n)$ for its representation numbers. A sublattice $L\subset\Lambda$ is \emph{primitive} if $\Lambda\cap(L\otimes\R)=L$.
+
+\begin{lemma}[one step]\label{lem:step}
+Let $L\subset\Lambda$ be primitive of rank $r<4$ with a basis $b_1,\dots,b_r$, and let $y$ be a shortest vector of $\Lambda\setminus L$. Suppose $Q[b_i]\le Q[y]$ for all $i$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $Q[y]=2n_0$, where $n_0$ is the least $n$ with $r(n)\ne r_L(n)$;
+\item for every $v\in L$ the norms $Q[y\pm v]$ occur in $\theta$, and $|B(y,v)|\le Q[v]/2$;
+\item let $m$ be the index of $L+\Z y$ in its saturation $\Lambda\cap(L\otimes\R+\R y)$. Then $m=1$ if $r\le2$, and $m\in\{1,2\}$ if $r=3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Every vector of norm less than $Q[y]$ lies in $L$, and $y,-y\notin L$. (ii) $y\pm v\in\Lambda\setminus L$, so $Q[y\pm v]=Q[y]\pm2B(y,v)+Q[v]\ge Q[y]$. (iii) The saturation $\Lambda'$ satisfies $\Lambda'/L\cong\Z$, and $y$ is $m$ times a generator: $y=mz+w$ with $z\in\Lambda'$, $w\in L$. The component of $z$ orthogonal to $L\otimes\R$ is $1/m$ times that of $y$, so its norm is at most $Q[y]/m^2$. Subtracting from $z$ a suitable vector of $L$ (nearest-plane rounding with respect to the Gram--Schmidt vectors $b_i^*$ of $b_1,\dots,b_r$) leaves a component in $L\otimes\R$ of norm at most $\frac14\sum_iQ[b_i^*]\le\frac r4Q[y]$. The resulting vector lies in $\Lambda\setminus L$ and has norm at most $(\frac r4+\frac1{m^2})Q[y]$, which must be at least $Q[y]$. This excludes $m\ge2$ for $r\le2$ and $m\ge3$ for $r=3$.
+\end{proof}
+
+\begin{proposition}[completeness]\label{prop:complete}
+Construct a tree as follows. The root is the zero lattice. At a node with Gram matrix $G_r$ of rank $r<4$ (basis $b_1,\dots,b_r$), compute $n_0$ as in (i), and branch over all integer vectors $(B(y,b_1),\dots,B(y,b_r))$ with $|B(y,b_i)|\le Q[b_i]/2$ such that both norms $Q[y\pm b_i]$ occur in $\theta$ and the bordered Gram matrix with $Q[y]=2n_0$ is positive definite. At $r=3$ keep only bordered matrices of determinant $d$ or $4d$, and in the second case form the $15$ lattices generated by the bordered lattice and one half-vector $w/2$, $w$ in a nonzero class modulo $2$, keeping those that are even. Then every even lattice of rank four with theta series $\theta$ and determinant $d$ is isometric to a leaf of the tree.
+\end{proposition}
+
+\begin{proof}
+Given $\Lambda$, choose a shortest vector $b_1$, and while $r<4$ let $b_{r+1}$ be a shortest vector of $\Lambda\setminus L_r$, $L_r=\Lambda\cap\operatorname{span}(b_1,\dots,b_r)$. The norms $Q[b_i]$ are nondecreasing. By Lemma~\ref{lem:step}(iii), $L_r=\Z b_1+\dots+\Z b_r$ for $r\le3$, so the hypothesis of the lemma holds at every step, and by (i), (ii) the Gram matrix of $b_1,\dots,b_{r+1}$ is one of the branches. At $r=3$ the lattice $L_3+\Z b_4$ has index $m\in\{1,2\}$ in $\Lambda$, hence determinant $m^2d$; if $m=2$, $\Lambda$ is generated by it and half of a vector in a nonzero class modulo $2$.
+\end{proof}
+
+Each leaf is a candidate Gram matrix. Both programs of Section~\ref{sec:exceptions} build this tree, program~II with independently written branching code and an enumerator of short vectors by the same author as that of program~I; they compare the theta series of every leaf with $\theta$ and test every surviving leaf for isometry with the two native members. Both programs prune a partial sublattice that has more vectors of some norm than $\theta$ (program~I through its bound $H$, program~II through its bound $X$). Program~I also fixes the sign of $y$ and merges states with equal reduced Gram matrices, keeping the chain basis, so that $Q[b_i]\le Q[y]$ still holds. Program~II tests the norms of $y\pm b_i$ only up to its working bound. Each of these steps is sound. The tree can contain leaves that are isometric to each other; it is enough that every leaf is either rejected by a differing coefficient of its theta series or isometric to $A$ or $B$. By Proposition~\ref{prop:complete} this proves $m(j)=2$ at each integer where it holds.
+
+\begin{remark}[the index-two branch is never needed]\label{rem:sat2}
+In Lemma~\ref{lem:step}(iii) at $r=3$, $m=2$ forces equality: the reduced generator $z'$ of the saturation lies in $\Lambda\setminus L$, so $Q[y]\le Q[z']\le(\frac34+\frac14)Q[y]$, hence $Q[z']=Q[y]$. Thus $z'$ is itself a shortest vector of $\Lambda\setminus L$ with $L+\Z z'$ saturated, and every lattice is reached along a greedy path with $m=1$ at every step. Both programs keep the branch as a safeguard. At the $67$ exceptional integers neither program forms a bordered Gram matrix of rank four and determinant $4d$ (the drivers count them), and the drivers include a positive control that exercises the branch: the index-two routine of program~I recovers $N$ from each of its $15$ sublattices of index two for $N$ the Gram matrix of $2\Z^4+\Z(1,1,1,1)$ and for $A(1,j)$, $B(1,j)$, $j=1,2,3,147$ ($135$ cases), and program~II takes the branch on the first of these; with the branch disabled, program~II still returns the class.
+\end{remark}
+
+\section{Contents of the accompanying archive}\label{app:archive}
+Paths are relative to the root of the archive. The file \pkg{SHA256SUMS} lists the SHA-256 digest of every other file.
+\begingroup\raggedright\small
+\begin{itemize}[leftmargin=1.5em]
+\item \pkg{paper/}: this manuscript (\pkg{main.tex}, \pkg{main.pdf}), its generated tables (\pkg{tables/}) and a one-page summary (\pkg{SUMMARY.tex}, \pkg{SUMMARY.pdf}).
+\item \pkg{check/check\_example.py}: the example of Section~\ref{sec:check-example}.
+\item \pkg{check/check\_paper2.py} with \pkg{check/p2lib.py}: the checks S1--S8 of Section~\ref{sec:repro}. Inputs: \pkg{check/inputs/FAM134.json} (native data), \pkg{FLIPS.json} (Table~\ref{tab:witness}), \pkg{FINITE.json} (an independently computed coset table, flag forms and glue classes), \pkg{R137\_POINT\_E.json} and \pkg{EXCEPTIONS.json} (the recorded decisions of programs I and II at the $67$ exceptions), \pkg{R137\_POINT\_B.json} (the thirteen readings of Section~\ref{sec:controls}).
+\item \pkg{check/check\_index\_two.py} with \pkg{check/lib/trans134.py} and \pkg{lat134.py}: Appendix~\ref{app:index}.
+\item \pkg{check/check\_genus.py} with \pkg{check/lib/gen134.py} and \pkg{check/inputs/GENUS.json}: Remark~\ref{rem:genus}.
+\item \pkg{check/expected/}: recorded results; \pkg{check/compare\_results.py} compares a fresh result with them.
+\item \pkg{reproduce/p2reader141/}: portable drivers that rerun program~I (at the $67$ integers), program~II (at the $67$ flip images) and the ten-vector systems of Section~\ref{sec:irrational}, with literal copies of the original programs in their original relative layout, the records they are compared with, controls and a \pkg{README.md} that maps each rule of Appendix~\ref{app:readers} to the code.
+\end{itemize}
+\endgroup
+
+\begin{thebibliography}{99}
+\bibitem{ConwaySloaneMass} J.~H. Conway and N.~J.~A. Sloane, Low-dimensional lattices. IV. The mass formula, \emph{Proc. Roy. Soc. London Ser. A} \textbf{419} (1988), 259--286. doi:10.1098/rspa.1988.0107.
+\bibitem{ConwaySloane1992} J.~H. Conway and N.~J.~A. Sloane, Four-dimensional lattices with the same theta series, \emph{Internat. Math. Res. Notices} 1992, no.~4, 93--96. doi:10.1155/S1073792892000102.
+\bibitem{Cox} D.~A. Cox, \emph{Primes of the Form $x^2+ny^2$}, 2nd ed., Wiley, Hoboken, NJ, 2013. doi:10.1002/9781118400722.
+\bibitem{EarnestNipp1991} A.~G. Earnest and G.~Nipp, On the theta series of positive quaternary quadratic forms, \emph{C. R. Math. Rep. Acad. Sci. Canada} \textbf{13} (1991), no.~1, 33--38.
+\bibitem{ExactThree} bigjokker, \emph{Exactly three theta mates for a family of rank-four lattices}, version 1.0.0, 1 November 2026, Zenodo. doi:10.5281/zenodo.23853936.
+\bibitem{Kitaoka1971} Y.~Kitaoka, On the relation between the positive definite quadratic forms with the same representation numbers, \emph{Proc. Japan Acad.} \textbf{47} (1971), no.~5, 439--441. doi:10.3792/pja/1195519924.
+\bibitem{NilssonRowlettRydell} E.~Nilsson, J.~Rowlett and F.~Rydell, The isospectral problem for flat tori from three perspectives, \emph{Bull. Amer. Math. Soc. (N.S.)} \textbf{60} (2023), no.~1, 39--83. doi:10.1090/bull/1770.
+\bibitem{Nipp} G.~Nipp, tables of positive definite quaternary quadratic forms of discriminant at most $1732$, online copy at \url{https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/nipp.html}.
+\bibitem{Paper1} bigjokker, \emph{Four-dimensional lattices with a common index-two sublattice and equal theta series}, preprint, 30 November 2026 edition, Zenodo. doi:10.5281/zenodo.24702442.
+\bibitem{PARI} The PARI~Group, \emph{PARI/GP}, version 2.17.3, Universit\'e de Bordeaux. \url{https://pari.math.u-bordeaux.fr/}.
+\bibitem{Sage} The Sage Developers, \emph{SageMath, the Sage Mathematics Software System}, version 10.9. \url{https://www.sagemath.org}.
+\bibitem{RainsSloane1998} E.~M. Rains and N.~J.~A. Sloane, The shadow theory of modular and unimodular lattices, \emph{J. Number Theory} \textbf{73} (1998), 359--389. arXiv:math/0207294.
+\bibitem{Schiemann1990} A.~Schiemann, Ein Beispiel positiv definiter quadratischer Formen der Dimension 4 mit gleichen Darstellungszahlen, \emph{Arch. Math. (Basel)} \textbf{54} (1990), no.~4, 372--375. doi:10.1007/BF01189584.
+\bibitem{Schiemann1997} A.~Schiemann, Ternary positive definite quadratic forms are determined by their theta series, \emph{Math. Ann.} \textbf{308} (1997), no.~3, 507--517. doi:10.1007/s002080050086.
+\bibitem{Shiota1991} K.-i. Shiota, On theta series and the splitting of $S_2(\Gamma_0(q))$, \emph{J. Math. Kyoto Univ.} \textbf{31} (1991), no.~4, 909--930. doi:10.1215/kjm/1250519669.
+\bibitem{Stromberg} F.~Strömberg, Weil representations associated to finite quadratic modules, preprint, 2011. arXiv:1108.0202.
+\bibitem{Watson1979} G.~L. Watson, Determination of a binary quadratic form by its values at integer points, \emph{Mathematika} \textbf{26} (1979), 72--75.
+\bibitem{Watson1980} G.~L. Watson, Determination of a binary quadratic form by its values at integer points: Acknowledgement, \emph{Mathematika} \textbf{27} (1980), 188.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,38 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlist{itemsep=1pt,topsep=2pt}
+\pagestyle{empty}
+\hypersetup{pdfauthor={bigjokker},pdftitle={Two lattices at every ratio: summary}}
+\begin{document}
+\begin{center}
+{\normalsize\bfseries In one page: a family of four-dimensional lattices with exactly two lattices of the same theta series at every ratio}\\[2pt]
+{\small bigjokker, summary of the preprint (release candidate of December 1, 2026)}
+\end{center}
+
+\textbf{The family.} With $Q[x]=x^{\mathsf T}Gx$ and theta exponent $Q/2$:
+$X_0=\left(\begin{smallmatrix}14&7&0&4\\7&14&0&5\\0&0&0&0\\4&5&0&2\end{smallmatrix}\right)$,
+$X_A=\left(\begin{smallmatrix}0&0&0&0\\0&0&0&0\\0&0&126&33\\0&0&33&10\end{smallmatrix}\right)$,
+$X_B=\left(\begin{smallmatrix}0&0&0&0\\0&0&0&0\\0&0&126&75\\0&0&75&46\end{smallmatrix}\right)$,
+$A(i,j)=iX_0+jX_A$, $B(i,j)=iX_0+jX_B$. At $i=j=1$:
+$A(1,1)=\left(\begin{smallmatrix}14&7&0&4\\7&14&0&5\\0&0&126&33\\4&5&33&12\end{smallmatrix}\right)$,
+$B(1,1)=\left(\begin{smallmatrix}14&7&0&4\\7&14&0&5\\0&0&126&75\\4&5&75&48\end{smallmatrix}\right)$, determinant $25137=3^3\cdot7^2\cdot19$, level $1197$, theta series $1+2q^6+6q^7+2q^8+\cdots$. In general $\det=25137(ij)^2$. Check: \texttt{python -I -B check/check\_example.py}.
+
+\textbf{Why the two members have the same theta series.} Each member is the graph of an isomorphism $\mathcal O/\pi\mathcal O\to K'/K$ ($\mathcal O$ the hexagonal lattice, $\pi$ of norm 7; $K'$ the binary lattice $2(5,3,9)$, $K\subset K'$ of index 7). Of the eight index-7 sublattices of $2(5,3,9)$ exactly two are isometric to $7\cdot2(5,3,9)$, and no automorphism of $2(5,3,9)$ exchanges them ($\pm1$ only). The six hexagonal units make all nonzero glue classes equivalent, so $\theta=\theta_H\theta_K+\theta_{H+g}(\theta_{K'}-\theta_K)$ for both flags: equal theta series in every degree and at all real $i,j>0$. Arithmetically: $\operatorname{Pic}$ of the order of discriminant $-171$ is $\mathbb Z/4$, and the flags are $\mathfrak a\mathfrak q,\mathfrak a\bar{\mathfrak q}\subset\mathfrak a$. An explicit placement has relative index 3 at every ratio, and no placement has relative index 1 or 2.
+
+\textbf{Main theorem.} For every real $t=j/i>0$, every lattice in a Euclidean space (any dimension, no integrality or genus assumed) with the theta series of $A(i,j)$ is isometric to $A(i,j)$ or $B(i,j)$, and these two are never isometric.
+
+\textbf{Proof in four steps.}
+\begin{enumerate}[label=\arabic*.,leftmargin=1.4em]
+\item \emph{Partial duality.} $D_pL=L^\#\cap L[1/p]$ in a fixed metric. A single $\mathrm{SL}_2(\mathbb Z)$ word $T^mST^mS^{-1}T^m$ sends $\theta_L$ to $c_L\,\theta_{D_pL}$ with $c_L\neq0$; the constant coefficient forces $c_L=c_M$, so $D_p$ is a bijection of theta fibres (also at $p=2$). [Proved; the law is classical, Rains--Sloane, Thm.~5.]
+\item \emph{Action on the family.} $D_p$ sends ratio $t$ to $t\,p^{-2v_p(t)}$, or to $t\,p^{-1-2v_p(t)}$ with the members exchanged at $p=3,19$. Six explicit bases and a hexagon-unit argument prove it; every rational ratio reduces to an integer. [Proved; the 6 bases and 556 further cases are checked exactly.]
+\item \emph{Reconstruction.} For an integer $j=j'3^a7^c$ with $N(j)=j'\cdot(3^{a+1}\text{ if }a\ge2)\cdot7^c>49$: the six minimal vectors force the hexagon; Gauss sums at cusps and the dual at 2 force the local structure, so kernel norms lie on $\tfrac{2N}{21}\mathbb Z$; the 20 hexagon coset series are independent on exponents $0..49$ (minor $\pm24$); binary lattices are fixed by theta; exactly two flags remain. [Proved; two finite tables checked.]
+\item \emph{The rest.} $N(j)\le49$ for 67 integers (max 147). Two exact inverse readers with independently written branching logic return exactly $\{A,B\}$ at all 67 (one at the integers, one at flip images in $[1/456,8]$); their completeness is an elementary successive-minima lemma (Appendix D). Irrational $t$: two integral component forms, the case $t=1$ and ten linear conditions of determinant $\pm64$. [Proved; both readers and the ten-vector systems are rerun from the archive.]
+\end{enumerate}
+
+\textbf{Reproduction.} Python 3 standard library only, exact arithmetic: \texttt{check/check\_paper2.py} (45 checks), \texttt{check/check\_index\_two.py}, \texttt{check/check\_genus.py}, and the readers under \texttt{reproduce/}. Commands, recorded outputs and checksums are in the archive's \texttt{README.md}.
+
+\textbf{Attribution and status.} The research, programs and manuscript were produced with substantial assistance from AI systems; the internal reviews were made by AI systems. No independent human review has been completed. No priority is claimed: the published comparisons (Schiemann, Earnest--Nipp, Conway--Sloane, quaternion norm forms, Nipp's tables, the author's earlier releases) separate the named examples, and a specialist's judgment is still welcome.
+\end{document}

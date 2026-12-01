@@ -1,0 +1,44 @@
+{
+ "script": "check_genus.py",
+ "damaged_control": false,
+ "checks": 7,
+ "failures": 0,
+ "all_pass": true,
+ "results": [
+  {
+   "check": "native Grams in the input equal A(1,1), B(1,1)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "90 Grams, all even, determinant 25137, level 1197",
+   "pass": true,
+   "detail": "90 Grams"
+  },
+  {
+   "check": "class 0 is isometric to A(1,1), class 1 to B(1,1)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "automorphism group orders recomputed = recorded",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "sum of 1/|Aut| = 28 (the mass of the genus)",
+   "pass": true,
+   "detail": "28"
+  },
+  {
+   "check": "closed under 2-neighbours (9 per class) and connected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "89 distinct theta series through q^336; the only repeat is {A, B} = classes {0, 1}",
+   "pass": true,
+   "detail": "89 series, repeats [[0, 1]]"
+  }
+ ]
+}

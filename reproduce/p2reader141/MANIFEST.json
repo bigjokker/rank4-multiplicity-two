@@ -1,0 +1,33 @@
+{
+ "files": {
+  "PROVENANCE.json": "99c3ef980baf5717495d5a48435e8edd354c59d34f68dd6a30d276611f16c4fb",
+  "README.md": "df988f15c4096413767504bcd3e6068599bb03a89355c8bf0d43171f0eb37048",
+  "RUNTIME_RECORDED.md": "3005e762e528bff354d24da287a84aece7ec744e78f07828ab398e0a22d7f87c",
+  "common.py": "744e136fb7844e75eda6ae919b1a48d74aaecc71d37a2c4438d1904d908e5338",
+  "expected/FLIPS.json": "0b8a3faa55a611b0d02bb9608258034fe871403e22f4b0647d2e9afaf20a06a5",
+  "expected/INDEX2.json": "a551b8d5a015e62a386b945fe04ed066998f2e7f45874afe364a1000ec0a3de0",
+  "expected/ROUTE1.json": "c750289fb6087c9352a034173e6c213a3f9000e29f8cc1faff81cdbfbc1fc811",
+  "expected/ROUTE2.json": "db415279d35393a9a973524a84d8b5a9e53c78132b253ca3a6c3fe83286047af",
+  "expected/TENVEC.json": "526eff6e94b5ddc4a7e0665668d41f7521ac8fe9072ef27d8ef44ec99994732d",
+  "flips.py": "e472f01bbe917be25afef63b270255849266a7198e744b6f3e96145f653601a3",
+  "index2.py": "16c0de4a6cbdfb3a206d1bc75c466249b64f761bc94b74cbdf93e7e4c42ad1a9",
+  "inputs/EXCEPTIONS.json": "f90ad57b2c3e4259ae6a66928f4a193e2eb2d126afb257283fadb15d470bac20",
+  "inputs/IRRATIONAL.json": "ee54725b9445507ef3ce1fb92c4fc3e4af1dc0f220ce1d57d1ba3903713c8112",
+  "inputs/R137_POINT_E.json": "eb4fe1f49f04afbd2e2a31b4c6d1f3d3e8898c7c42f86a97714695a4eed207bd",
+  "inputs/paper2_appendixE_exceptions.tex": "75ae6ccdfd8d6947d62580af595d36c9832c96dc90eaa6efd38c424ee61efb6a",
+  "make_manifest.py": "2e62a675c50b84832e07962e70b3a9699a87f30ee5a638f2ee41541a59c0dd6c",
+  "orig/bot_work/round136/astra/lead/inverse.py": "06655bb476de669eab4fdd5642e0c2cdef50736a23458570066fc392306cd8eb",
+  "orig/bot_work/round136/astra/lead/irrational.py": "849683b6608d4c243923dd4e938377e321b95b54ee523cfb6514d8b50718583a",
+  "orig/bot_work/round137/astra/exact_shell.py": "a7b2f9a67e8ccc14cdfe940dd087cf3e01669768e6e0dd98f6474aec35f92643",
+  "orig/bot_work/round137/astra/finite.py": "b71994f370fda5f2d1053c383cc3d4401ac4754aa49394ceab5ee5e16f528c32",
+  "orig/bot_work/round137/astra/replay_paths.py": "2f11a83d6fb59d7b8082adce7070300b306f15584849c7b845fb5c37e9816b31",
+  "orig/claude/r134/lead/eng/lat134.py": "0f8f7d54560525dfdf87888154f2c1c058e0f83ee04e2ee97451b6aba33a6cfd",
+  "orig/claude/r134/lead/out/FAM134.json": "976752453baa2d14e9eaf85336448a4d4b8719b74ea98b555d2460e8db531765",
+  "orig/fable522/r137/r137_point.py": "f81914ac63dcb212b2375714859b463190b43661ea79d89c60c21e7ad34627d7",
+  "orig/opus/r136/review/code/reader136r.py": "4b91d3e0d28ad11a31e4e3d850286d8ddaad5ca61f1635202901da067da76899",
+  "route1.py": "4732a53fc8ee080aee31d24a40880d8fa2be9c429fed260d0dfe491ebd326fd3",
+  "route2.py": "0dde7e073d91e27c9dba9cdbe0fd5a212c3f1d2346673b5358d69815b4a25d6c",
+  "run_all.py": "9f46e7e1d1bbb90e6a3c76d8300a5acd938d43d9d87e72475ff3eaf52bc8b8c6",
+  "tenvec.py": "14d294f25f76df3ccac1edac70d984bba66af71d160ee13ce9903ca72245c6e7"
+ }
+}

@@ -1,0 +1,41 @@
+cff-version: 1.2.0
+message: "Please cite the preprint below when using its theorem, programs or data."
+title: "A two-parameter family of four-dimensional lattices with equal theta series and multiplicity exactly two at every ratio"
+type: software
+authors:
+  - name: "bigjokker"
+version: "rc2-2026-12-01"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: "Preprint and exact-arithmetic programs. For an explicit two-parameter family of pairs of rank-four lattices (determinant 25137 at the smallest point), exactly two isometry classes of lattices have the theta series of a member, at every positive real ratio of the parameters. MIT covers the code. CC BY 4.0 covers the manuscript, documentation and project-authored data."
+keywords:
+  - "isospectral lattices"
+  - "theta series"
+  - "positive definite quadratic forms"
+  - "partial duality"
+  - "flat tori"
+  - "computer-assisted proof"
+references:
+  - type: unpublished
+    authors:
+      - name: "bigjokker"
+    title: "Four-dimensional lattices with a common index-two sublattice and equal theta series"
+    year: 2026
+    doi: "10.5281/zenodo.24702442"
+    notes: "Companion preprint, 30 November 2026 edition."
+  - type: software
+    authors:
+      - name: "bigjokker"
+    title: "Exactly three theta mates for a family of rank-four lattices"
+    version: "1.0.0"
+    year: 2026
+    doi: "10.5281/zenodo.23853936"
+    notes: "Earlier release on a different family."
+preferred-citation:
+  type: unpublished
+  authors:
+    - name: "bigjokker"
+  title: "A two-parameter family of four-dimensional lattices with equal theta series and multiplicity exactly two at every ratio"
+  year: 2026
+  notes: "Preprint, release candidate rc2 of 1 December 2026."

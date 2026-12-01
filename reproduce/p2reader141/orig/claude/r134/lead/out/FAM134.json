@@ -1,0 +1,565 @@
+{
+ "A": [
+  [
+   14,
+   7,
+   0,
+   4
+  ],
+  [
+   7,
+   14,
+   0,
+   5
+  ],
+  [
+   0,
+   0,
+   126,
+   33
+  ],
+  [
+   4,
+   5,
+   33,
+   12
+  ]
+ ],
+ "A0": [
+  [
+   14,
+   7,
+   0,
+   4
+  ],
+  [
+   7,
+   14,
+   0,
+   5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   5,
+   0,
+   2
+  ]
+ ],
+ "A1": [
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   126,
+   33
+  ],
+  [
+   0,
+   0,
+   33,
+   10
+  ]
+ ],
+ "A2_automorphisms": [
+  {
+   "M": [
+    [
+     -1,
+     -1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "det": -1,
+   "line_scalar": null
+  },
+  {
+   "M": [
+    [
+     -1,
+     -1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "det": 1,
+   "line_scalar": 4
+  },
+  {
+   "M": [
+    [
+     -1,
+     0
+    ],
+    [
+     0,
+     -1
+    ]
+   ],
+   "det": 1,
+   "line_scalar": 6
+  },
+  {
+   "M": [
+    [
+     -1,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "det": -1,
+   "line_scalar": null
+  },
+  {
+   "M": [
+    [
+     0,
+     -1
+    ],
+    [
+     -1,
+     0
+    ]
+   ],
+   "det": -1,
+   "line_scalar": null
+  },
+  {
+   "M": [
+    [
+     0,
+     -1
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "det": 1,
+   "line_scalar": 5
+  },
+  {
+   "M": [
+    [
+     0,
+     1
+    ],
+    [
+     -1,
+     -1
+    ]
+   ],
+   "det": 1,
+   "line_scalar": 2
+  },
+  {
+   "M": [
+    [
+     0,
+     1
+    ],
+    [
+     1,
+     0
+    ]
+   ],
+   "det": -1,
+   "line_scalar": null
+  },
+  {
+   "M": [
+    [
+     1,
+     0
+    ],
+    [
+     -1,
+     -1
+    ]
+   ],
+   "det": -1,
+   "line_scalar": null
+  },
+  {
+   "M": [
+    [
+     1,
+     0
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "det": 1,
+   "line_scalar": 1
+  },
+  {
+   "M": [
+    [
+     1,
+     1
+    ],
+    [
+     -1,
+     0
+    ]
+   ],
+   "det": 1,
+   "line_scalar": 3
+  },
+  {
+   "M": [
+    [
+     1,
+     1
+    ],
+    [
+     0,
+     -1
+    ]
+   ],
+   "det": -1,
+   "line_scalar": null
+  }
+ ],
+ "B": [
+  [
+   14,
+   7,
+   0,
+   4
+  ],
+  [
+   7,
+   14,
+   0,
+   5
+  ],
+  [
+   0,
+   0,
+   126,
+   75
+  ],
+  [
+   4,
+   5,
+   75,
+   48
+  ]
+ ],
+ "B0": [
+  [
+   14,
+   7,
+   0,
+   4
+  ],
+  [
+   7,
+   14,
+   0,
+   5
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   4,
+   5,
+   0,
+   2
+  ]
+ ],
+ "B1": [
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   126,
+   75
+  ],
+  [
+   0,
+   0,
+   75,
+   46
+  ]
+ ],
+ "all_binary_isometries": {
+  "B": {
+   "any_simultaneous": false,
+   "count": 2,
+   "maps": [
+    {
+     "G_11_to_25": [
+      [
+       "-5/14",
+       "-57/14"
+      ],
+      [
+       "-3/14",
+       "5/14"
+      ]
+     ],
+     "also_maps_other_level": false
+    },
+    {
+     "G_11_to_25": [
+      [
+       "5/14",
+       "57/14"
+      ],
+      [
+       "3/14",
+       "-5/14"
+      ]
+     ],
+     "also_maps_other_level": false
+    }
+   ]
+  },
+  "K": {
+   "any_simultaneous": false,
+   "count": 2,
+   "maps": [
+    {
+     "G_11_to_25": [
+      [
+       "-1",
+       "0"
+      ],
+      [
+       "0",
+       "1"
+      ]
+     ],
+     "also_maps_other_level": false
+    },
+    {
+     "G_11_to_25": [
+      [
+       "1",
+       "0"
+      ],
+      [
+       "0",
+       "-1"
+      ]
+     ],
+     "also_maps_other_level": false
+    }
+   ]
+  }
+ },
+ "binary_maps": {
+  "M1": {
+   "B11_to_B25": true,
+   "K11_to_K25": false,
+   "det": "-1",
+   "preserves_z2+19k2": true
+  },
+  "M2": {
+   "B11_to_B25": false,
+   "K11_to_K25": true,
+   "det": "-1",
+   "preserves_z2+19k2": true
+  }
+ },
+ "damaged_controls": [
+  {
+   "det_A": 60353937,
+   "det_damaged": 60353937,
+   "first_theta_difference": {
+    "coeff_A": 0,
+    "coeff_damaged": 2,
+    "n": 38
+   },
+   "isometric_if_equal": false,
+   "label": "line (1,3) instead of (1,2) at r=25",
+   "scale": 7
+  },
+  {
+   "det_A": 60353937,
+   "det_damaged": 60353937,
+   "first_theta_difference": {
+    "coeff_A": 0,
+    "coeff_damaged": 2,
+    "n": 18
+   },
+   "isometric_if_equal": false,
+   "label": "r=25 -> r=5",
+   "scale": 7
+  },
+  {
+   "det_A": 25137,
+   "det_damaged": 25137,
+   "first_theta_difference": null,
+   "isometric_if_equal": false,
+   "label": "r=25 -> r=17",
+   "scale": 1
+  },
+  {
+   "det_A": 25137,
+   "det_damaged": 25137,
+   "first_theta_difference": null,
+   "isometric_if_equal": true,
+   "label": "r=25 -> r=31 (= -11, isometric control)",
+   "scale": 1
+  }
+ ],
+ "det_A": 25137,
+ "det_B": 25137,
+ "det_poly_A": {
+  "checked_grid_0..5": true,
+  "claim": "25137 (ij)^2"
+ },
+ "det_poly_B": {
+  "checked_grid_0..5": true,
+  "claim": "25137 (ij)^2"
+ },
+ "index_r11": {
+  "basis_det": 2058,
+  "index_from_residue_count": 2058,
+  "remainder": 0
+ },
+ "index_r25": {
+  "basis_det": 2058,
+  "index_from_residue_count": 2058,
+  "remainder": 0
+ },
+ "least_scale": {
+  "all_diag_even": true,
+  "diag_A0": [
+   14,
+   14,
+   0,
+   2
+  ],
+  "diag_A1": [
+   0,
+   0,
+   126,
+   10
+  ],
+  "diag_B1": [
+   0,
+   0,
+   126,
+   46
+  ],
+  "gcd_i": 1,
+  "gcd_j_A": 3,
+  "gcd_j_B": 3,
+  "i_entries": [
+   4,
+   5,
+   7,
+   14
+  ],
+  "j_entries_A": [
+   33,
+   126
+  ],
+  "j_entries_B": [
+   75,
+   126
+  ]
+ },
+ "level_A": 1197,
+ "level_B": 1197,
+ "rotation_scalars_on_line_(1,2)": [
+  5,
+  4,
+  6,
+  2,
+  3,
+  1
+ ],
+ "theta_equal_through_336": true,
+ "theta_first": [
+  1,
+  0,
+  0,
+  0,
+  0,
+  0,
+  2,
+  6,
+  2,
+  2,
+  2,
+  0,
+  6,
+  2,
+  4,
+  2,
+  2,
+  2,
+  10,
+  0,
+  4
+ ],
+ "two_parameter": {
+  "equal": true,
+  "fmax": 40000,
+  "hmax": 2000,
+  "pairs_A": 9886,
+  "points_A": 49859
+ },
+ "witness": {
+  "A": {
+   "abs_inner": [
+    2
+   ],
+   "n12": 2,
+   "n20": 2
+  },
+  "B": {
+   "abs_inner": [
+    4
+   ],
+   "n12": 2,
+   "n20": 2
+  }
+ }
+}
