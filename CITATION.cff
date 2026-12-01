@@ -5,6 +5,15 @@ type: software
 authors:
   - name: "bigjokker"
 version: "rc2-2026-12-01"
+doi: "10.5281/zenodo.24722248"
+repository-code: "https://github.com/bigjokker/rank4-multiplicity-two"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24722247"
+    description: "Concept DOI (all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24722248"
+    description: "Release candidate rc2 of 1 December 2026"
 license:
   - MIT
   - CC-BY-4.0
@@ -38,4 +47,5 @@ preferred-citation:
     - name: "bigjokker"
   title: "A two-parameter family of four-dimensional lattices with equal theta series and multiplicity exactly two at every ratio"
   year: 2026
+  doi: "10.5281/zenodo.24722248"
   notes: "Preprint, release candidate rc2 of 1 December 2026."

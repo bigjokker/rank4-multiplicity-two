@@ -1,5 +1,7 @@
 # A two-parameter family of four-dimensional lattices with equal theta series and multiplicity exactly two at every ratio
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24722247.svg)](https://zenodo.org/doi/10.5281/zenodo.24722247)
+
 Preprint and exact-arithmetic checks, release candidate rc2 of 1 December 2026.
 Author: bigjokker.
 
@@ -100,7 +102,12 @@ branch, a damaged coefficient, a wrong member) and exits with code 0 only if eve
 - **Licence.** The code is MIT-licensed. The paper, its source, documentation, records and data are available under
   CC BY 4.0. [Licence terms and scope](LICENSE.md) · [Third-party material](THIRD_PARTY.md)
 - **Cite as.** bigjokker (2026). *A two-parameter family of four-dimensional lattices with equal theta series and
-  multiplicity exactly two at every ratio*. Preprint, release candidate of 1 December 2026. [Citation metadata](CITATION.cff)
+  multiplicity exactly two at every ratio*. Preprint, release candidate of 1 December 2026. Zenodo.
+  [doi:10.5281/zenodo.24722248](https://doi.org/10.5281/zenodo.24722248). [Citation metadata](CITATION.cff)
+  - The Zenodo record holds this release's archive and PDF (release v2026-12-01-rc2). Cite the version DOI to pin
+    this release, or the concept DOI for all versions:
+    - all versions: [10.5281/zenodo.24722247](https://zenodo.org/doi/10.5281/zenodo.24722247);
+    - release candidate rc2 of 1 December 2026: [10.5281/zenodo.24722248](https://zenodo.org/doi/10.5281/zenodo.24722248).
 
 ## Files
 
