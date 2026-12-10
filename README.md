@@ -114,8 +114,8 @@ recomputed by a separate exact implementation (`tenvec.py`). Details are in the 
   [doi:10.5281/zenodo.24722247](https://doi.org/10.5281/zenodo.24722247). [Citation metadata](CITATION.cff)
   - Editions. Each edition is archived on Zenodo; the concept DOI resolves to the latest one:
     - all versions: [10.5281/zenodo.24722247](https://zenodo.org/doi/10.5281/zenodo.24722247);
-    - final edition of 10 December 2026 (release v2026-12-10): this release; its version DOI is listed here once
-      the edition is archived;
+    - final edition of 10 December 2026 (release v2026-12-10):
+      [10.5281/zenodo.25068259](https://zenodo.org/doi/10.5281/zenodo.25068259);
     - release candidate rc2 of 1 December 2026 (release v2026-12-01-rc2):
       [10.5281/zenodo.24722248](https://zenodo.org/doi/10.5281/zenodo.24722248).
 

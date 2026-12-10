@@ -12,6 +12,9 @@ identifiers:
     value: "10.5281/zenodo.24722247"
     description: "Concept DOI (all versions)"
   - type: doi
+    value: "10.5281/zenodo.25068259"
+    description: "This version: final edition of 10 December 2026"
+  - type: doi
     value: "10.5281/zenodo.24722248"
     description: "Earlier version: release candidate rc2 of 1 December 2026"
 license:
