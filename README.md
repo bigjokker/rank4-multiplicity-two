@@ -2,7 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24722247.svg)](https://zenodo.org/doi/10.5281/zenodo.24722247)
 
-Preprint and exact-arithmetic checks, release candidate rc2 of 1 December 2026.
+Preprint and exact-arithmetic checks, final edition of 10 December 2026. This edition replaces release candidate rc2
+of 1 December 2026 without changing the mathematics, the programs or their data: [what changed](CHANGES.md).
 Author: bigjokker.
 
 **Read the paper:** [paper/main.pdf](paper/main.pdf) (22 pages; LaTeX source [paper/main.tex](paper/main.tex)).
@@ -81,6 +82,13 @@ cd ../..
 the recorded one in `expected/`. `--controls` runs the defect controls (a damaged input, a damaged record, a missing
 branch, a damaged coefficient, a wrong member) and exits with code 0 only if every defect is detected.
 
+What this route is. It reruns the original programs that produced the recorded decisions and compares their full
+branch statistics with the records; it is not a new implementation of the readers. For program I the comparison shows
+faithful regeneration, because its records were produced by the same code. The independent check of the 67 integers
+is program II, whose branching logic was written separately; the lattice-point enumerators of the two programs come
+from the same author, so the two programs share that lineage. The ten-vector systems of the irrational step are
+recomputed by a separate exact implementation (`tenvec.py`). Details are in the folder's README.
+
 ## Status, credit and attribution
 
 - **AI assistance.** The research, the proofs, the programs and this manuscript were produced with substantial
@@ -102,12 +110,14 @@ branch, a damaged coefficient, a wrong member) and exits with code 0 only if eve
 - **Licence.** The code is MIT-licensed. The paper, its source, documentation, records and data are available under
   CC BY 4.0. [Licence terms and scope](LICENSE.md) · [Third-party material](THIRD_PARTY.md)
 - **Cite as.** bigjokker (2026). *A two-parameter family of four-dimensional lattices with equal theta series and
-  multiplicity exactly two at every ratio*. Preprint, release candidate of 1 December 2026. Zenodo.
-  [doi:10.5281/zenodo.24722248](https://doi.org/10.5281/zenodo.24722248). [Citation metadata](CITATION.cff)
-  - The Zenodo record holds this release's archive and PDF (release v2026-12-01-rc2). Cite the version DOI to pin
-    this release, or the concept DOI for all versions:
+  multiplicity exactly two at every ratio*. Preprint, final edition of 10 December 2026. Zenodo.
+  [doi:10.5281/zenodo.24722247](https://doi.org/10.5281/zenodo.24722247). [Citation metadata](CITATION.cff)
+  - Editions. Each edition is archived on Zenodo; the concept DOI resolves to the latest one:
     - all versions: [10.5281/zenodo.24722247](https://zenodo.org/doi/10.5281/zenodo.24722247);
-    - release candidate rc2 of 1 December 2026: [10.5281/zenodo.24722248](https://zenodo.org/doi/10.5281/zenodo.24722248).
+    - final edition of 10 December 2026 (release v2026-12-10): this release; its version DOI is listed here once
+      the edition is archived;
+    - release candidate rc2 of 1 December 2026 (release v2026-12-01-rc2):
+      [10.5281/zenodo.24722248](https://zenodo.org/doi/10.5281/zenodo.24722248).
 
 ## Files
 
@@ -118,7 +128,8 @@ branch, a damaged coefficient, a wrong member) and exits with code 0 only if eve
 | [check/](check/README.md) | the checks of the finite inputs, Appendix C and Remark 2.1, with literal inputs and recorded results |
 | [reproduce/p2reader141/](reproduce/p2reader141/README.md) | the portable readers for the 67 exceptional integers and the irrational step: literal original programs (`orig/`), drivers, records, controls and recorded outputs |
 | `SHA256SUMS` | SHA-256 of every other file in this archive |
+| [CHANGES.md](CHANGES.md) | the changes between editions |
 | [LICENSE.md](LICENSE.md), `LICENSES/`, [THIRD_PARTY.md](THIRD_PARTY.md), [CITATION.cff](CITATION.cff) | licences, third-party inventory, citation metadata |
 
 To rebuild the PDF, run `tectonic -X compile main.tex` in a copy of `paper/`. With Tectonic 0.17.0 and
-`SOURCE_DATE_EPOCH=1796083200`, our build from these sources reproduced `paper/main.pdf` byte for byte.
+`SOURCE_DATE_EPOCH=1796860800`, our build from these sources reproduced `paper/main.pdf` byte for byte.
