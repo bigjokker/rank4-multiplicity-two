@@ -118,6 +118,7 @@ recomputed by a separate exact implementation (`tenvec.py`). Details are in the 
       [10.5281/zenodo.25068259](https://zenodo.org/doi/10.5281/zenodo.25068259);
     - release candidate rc2 of 1 December 2026 (release v2026-12-01-rc2):
       [10.5281/zenodo.24722248](https://zenodo.org/doi/10.5281/zenodo.24722248).
+- **Contact.** wwwtim222@proton.me. Questions, corrections and literature references are welcome, by email or as a [GitHub issue](https://github.com/bigjokker/rank4-multiplicity-two/issues).
 
 ## Files
 

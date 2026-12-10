@@ -4,6 +4,7 @@ title: "A two-parameter family of four-dimensional lattices with equal theta ser
 type: software
 authors:
   - name: "bigjokker"
+    email: "wwwtim222@proton.me"
 version: "2026-12-10"
 doi: "10.5281/zenodo.24722247"
 repository-code: "https://github.com/bigjokker/rank4-multiplicity-two"
